@@ -1,0 +1,2096 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SpineSafe — منصة الوقاية المنزلية بعد إصابة الحبل الشوكي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F4F1EC;
+      --surface: #FFFFFF;
+      --surface-2: #EFEAE2;
+      --border: #E2DACD;
+      --text: #1B2421;
+      --text-muted: #57635E;
+      --accent: #24473E;
+      --accent-hover: #1A352E;
+      --accent-soft: #E7EFEA;
+      --warm-accent: #B36A44;
+      --warm-soft: #FBF1EB;
+      --hero-bg: linear-gradient(145deg, #FCFBF8 0%, #F2ECE3 100%);
+      --danger: #A62626;
+      --danger-hover: #871D1D;
+      --danger-soft: #FDF2F2;
+      --warn: #B36A44;
+      --warn-soft: #FBF1EB;
+      --ok: #245B43;
+      --ok-soft: #EAF4EE;
+      --shadow-sm: 0 2px 8px rgba(27, 36, 33, 0.045);
+      --shadow-md: 0 14px 34px rgba(27, 36, 33, 0.08);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 13px;
+      --radius-sm: 10px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-scale: 1;
+    }
+
+    [data-theme="dark"] {
+      --bg: #121715;
+      --surface: #1B2220;
+      --surface-2: #242D2A;
+      --border: #313D39;
+      --text: #F2EFEA;
+      --text-muted: #A4B0AA;
+      --accent: #8EC3B0;
+      --accent-hover: #73B29B;
+      --accent-soft: rgba(142, 195, 176, 0.14);
+      --warm-accent: #DFA07B;
+      --warm-soft: rgba(223, 160, 123, 0.14);
+      --hero-bg: linear-gradient(145deg, #1B2220 0%, #222C28 100%);
+      --danger: #F28B82;
+      --danger-hover: #E57373;
+      --danger-soft: rgba(242, 139, 130, 0.14);
+      --warn: #DFA07B;
+      --warn-soft: rgba(223, 160, 123, 0.14);
+      --ok: #8EC3B0;
+      --ok-soft: rgba(142, 195, 176, 0.14);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: calc(16px * var(--font-scale)); scroll-behavior: smooth; }
+    body {
+      font-family: 'IBM Plex Sans Arabic', 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 92px;
+      transition: background 0.25s var(--ease), color 0.25s var(--ease);
+    }
+    button, input, textarea, select { font-family: inherit; color: inherit; }
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: transform 0.16s var(--ease), background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+    button:active { transform: scale(0.97); }
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); min-width: 0; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: var(--accent);
+      color: #FCFBF8;
+      display: grid; place-items: center; flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(34, 63, 55, 0.18);
+    }
+    .brand-title { font-weight: 700; font-size: 1.08rem; letter-spacing: -0.02em; line-height: 1.1; }
+    .brand-sub { font-size: 0.73rem; color: var(--text-muted); font-weight: 500; }
+    @media (max-width: 640px) { .brand-sub { display: none; } }
+
+    .topbar-nav-row {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface-2) 60%, var(--surface));
+    }
+    .topbar-nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 7px 18px;
+      display: flex;
+      justify-content: center;
+    }
+    .desktop-nav {
+      display: inline-flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .desktop-nav::-webkit-scrollbar { display: none; }
+    .nav-pill {
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 7px 15px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .nav-pill:hover { color: var(--text); }
+    .nav-pill.active { background: var(--surface); color: var(--accent); box-shadow: var(--shadow-sm); }
+    @media (min-width: 920px) {
+      .topbar-nav-row { display: block; }
+      body { padding-bottom: 42px; }
+    }
+
+    .top-actions { display: flex; align-items: center; gap: 6px; }
+    .icon-btn {
+      height: 36px; padding: 0 11px; border-radius: 10px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      font-size: 0.8rem; font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap;
+    }
+    .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .ad-top-btn { white-space: nowrap; flex-shrink: 0;
+      height: 36px; padding: 0 13px; border-radius: 10px;
+      background: var(--danger); color: #FFFFFF;
+      font-size: 0.8rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+      box-shadow: 0 4px 14px color-mix(in srgb, var(--danger) 32%, transparent);
+    }
+    .ad-top-btn:hover { background: var(--danger-hover); }
+    [data-theme="dark"] .ad-top-btn { white-space: nowrap; flex-shrink: 0; color: #1A0404; }
+
+    /* Signature Deep-Teal Hero Banner */
+    .hero-wrap { padding: 20px 0 12px; }
+    .hero-banner {
+      background: var(--hero-bg);
+      color: #F3FAF9;
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+    .hero-banner {
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    @media (min-width: 860px) {
+      .hero-banner { grid-template-columns: 1.32fr 0.98fr; align-items: center; padding: 24px 28px; }
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 13px; border-radius: 999px;
+      background: var(--warm-soft);
+      border: 1px solid color-mix(in srgb, var(--warm-accent) 28%, transparent);
+      color: var(--warm-accent);
+      font-size: 0.76rem; font-weight: 700;
+    }
+    .hero-banner h1 {
+      font-size: clamp(1.6rem, 3.1vw, 2.25rem);
+      font-weight: 700; letter-spacing: -0.02em; line-height: 1.28;
+      margin-top: 13px; color: var(--text);
+    }
+    .hero-banner p {
+      color: var(--text-muted);
+      font-size: 0.96rem; margin-top: 10px; max-width: 52ch;
+    }
+    .hero-cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+
+    .btn-hero-primary {
+      background: var(--accent); color: #FCFBF8;
+      padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 0.88rem;
+      display: inline-flex; align-items: center; gap: 8px;
+      box-shadow: 0 6px 16px rgba(36, 71, 62, 0.18);
+    }
+    .btn-hero-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    [data-theme="dark"] .btn-hero-primary { color: #121715; }
+    .btn-hero-glass {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: 11px 17px; border-radius: 12px; font-weight: 600; font-size: 0.88rem;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-hero-glass:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* High-Craft Deep Botanical Status Card Inside Warm Editorial Hero */
+    .hero-glass-card {
+      position: relative; z-index: 1;
+      background: #223F37;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 22px;
+      display: flex; flex-direction: column; gap: 13px;
+      box-shadow: 0 14px 32px rgba(24, 46, 40, 0.22);
+    }
+    .glass-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: rgba(244, 241, 236, 0.82); font-weight: 600; }
+    .glass-badge {
+      padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
+      background: rgba(223, 160, 123, 0.22); color: #F5C9AA;
+    }
+    .hero-clock { font-size: clamp(2.1rem, 4vw, 2.75rem); font-weight: 700; color: #FCFBF8; letter-spacing: -0.02em; line-height: 1.05; }
+    .glass-pos {
+      background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 11px; padding: 10px 13px;
+      display: flex; justify-content: space-between; align-items: center; font-size: 0.83rem; color: #F4F1EC;
+    }
+    .glass-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .glass-stat { background: rgba(255, 255, 255, 0.08); border-radius: 11px; padding: 10px 13px; }
+    .glass-stat strong { display: block; font-size: 1.18rem; color: #F5C9AA; }
+    .glass-stat span { font-size: 0.73rem; color: rgba(244, 241, 236, 0.78); }
+
+    /* Standard Buttons */
+    .btn-primary {
+      background: var(--accent); color: #FFFFFF;
+      padding: 11px 18px; border-radius: 12px; font-weight: 700; font-size: 0.88rem;
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    [data-theme="dark"] .btn-primary { color: #052020; }
+    .btn-secondary {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      padding: 10px 15px; border-radius: 12px; font-weight: 600; font-size: 0.86rem;
+      display: inline-flex; align-items: center; gap: 7px; text-decoration: none;
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-danger {
+      background: var(--danger); color: #FFFFFF;
+      padding: 11px 18px; border-radius: 12px; font-weight: 700; font-size: 0.88rem;
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    }
+    .btn-danger:hover { background: var(--danger-hover); }
+    [data-theme="dark"] .btn-danger { color: #1A0404; }
+
+    /* Sections & Panels */
+    .view-section { display: none; animation: fadeUp 0.28s var(--ease); }
+    .view-section.active { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .sec-head {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      gap: 12px; flex-wrap: wrap; margin: 26px 0 14px;
+    }
+    .sec-head h2 { font-size: 1.26rem; font-weight: 700; letter-spacing: -0.02em; }
+    .sec-head p { color: var(--text-muted); font-size: 0.86rem; }
+
+    .panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm);
+    }
+
+    /* Interactive 6-Pillar Focus Deck (Uncluttered!) */
+    .deck-grid {
+      display: grid; grid-template-columns: 1fr; gap: 14px;
+    }
+    @media (min-width: 820px) {
+      .deck-grid { grid-template-columns: 290px 1fr; align-items: start; }
+    }
+    .deck-nav {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+    }
+    @media (min-width: 820px) {
+      .deck-nav { grid-template-columns: 1fr; }
+    }
+    .deck-tab {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 13px; border-radius: 13px;
+      background: var(--surface); border: 1.5px solid var(--border);
+      text-align: start; font-size: 0.85rem; font-weight: 600; color: var(--text-muted);
+    }
+    .deck-tab:hover { border-color: var(--accent); color: var(--text); }
+    .deck-tab.active {
+      background: var(--accent-soft); border-color: var(--accent); color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+    .deck-tab.urgent-tab.active {
+      background: var(--danger-soft); border-color: var(--danger); color: var(--danger);
+    }
+    .deck-icon {
+      width: 32px; height: 32px; border-radius: 9px;
+      background: var(--surface-2); display: grid; place-items: center; flex-shrink: 0; font-size: 1rem;
+    }
+    .deck-tab.active .deck-icon { background: var(--surface); }
+
+    .focus-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-xl); padding: 24px; box-shadow: var(--shadow-md);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .focus-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+    .focus-badge {
+      padding: 4px 11px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+      background: var(--accent-soft); color: var(--accent);
+    }
+    .focus-badge.urgent { background: var(--danger-soft); color: var(--danger); }
+    .roles-split { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 640px) { .roles-split { grid-template-columns: 1fr 1fr; } }
+    .role-box {
+      padding: 14px; border-radius: var(--radius-md);
+      background: var(--surface-2); border: 1px solid var(--border); font-size: 0.87rem;
+    }
+    .role-box strong { display: block; font-size: 0.78rem; color: var(--accent); margin-bottom: 4px; }
+    .redflag-box {
+      padding: 13px 15px; border-radius: var(--radius-md);
+      background: var(--danger-soft); border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
+      color: var(--danger); font-size: 0.87rem; font-weight: 600;
+    }
+    .focus-footer {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      padding-top: 6px; border-top: 1px solid var(--border);
+    }
+
+    /* Injury Level + Body Map */
+    .anatomy-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 820px) { .anatomy-grid { grid-template-columns: 1.2fr 0.8fr; } }
+    .level-pills { display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: 8px; margin-bottom: 14px; }
+    .level-btn {
+      padding: 10px 11px; border-radius: 12px; background: var(--surface-2);
+      border: 1.5px solid var(--border); text-align: start; display: flex; flex-direction: column; gap: 2px;
+    }
+    .level-btn:hover { border-color: var(--accent); }
+    .level-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .level-btn strong { font-size: 0.84rem; }
+    .level-btn span { font-size: 0.72rem; color: var(--text-muted); }
+    .level-btn.active span { color: var(--accent); }
+    .level-detail-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 15px; }
+
+    .alert-banner {
+      margin-top: 11px; padding: 10px 13px; border-radius: 11px;
+      background: var(--danger-soft); border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent);
+      color: var(--danger); font-size: 0.83rem; font-weight: 600; display: flex; align-items: flex-start; gap: 8px;
+    }
+    .alert-banner.ok-tone {
+      background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 35%, transparent); color: var(--accent);
+    }
+    .bodymap-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .bodymap-svg { width: 100%; max-width: 225px; height: auto; }
+    .zone-dot { cursor: pointer; transition: transform 0.2s var(--ease); transform-box: fill-box; transform-origin: center; }
+    .zone-dot:hover { transform: scale(1.22); }
+    .zone-dot.zone-dim { opacity: 0.32; }
+    .zone-dot.zone-hi circle:first-child { opacity: 0.45; }
+    .zone-dot.zone-selected { transform: scale(1.28); filter: drop-shadow(0 0 6px rgba(200, 30, 30, 0.55)); }
+    .zone-info { width: 100%; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; font-size: 0.83rem; }
+
+    /* AI Clinical Triage Chat + Live SMS Phone Hub */
+    .hub-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 880px) { .hub-grid { grid-template-columns: 1.15fr 0.85fr; align-items: start; } }
+
+    .chat-shell {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-md);
+      display: flex; flex-direction: column;
+    }
+    .chat-header {
+      background: #223F37; color: #FCFBF8; padding: 16px 20px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .chat-header-sub { font-size: 0.74rem; color: #F5C9AA; }
+    .quick-chips {
+      display: flex; gap: 6px; flex-wrap: wrap; padding: 12px 16px;
+      background: var(--surface-2); border-bottom: 1px solid var(--border);
+    }
+    .q-chip {
+      padding: 6px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 600;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+    }
+    .q-chip:hover { border-color: var(--accent); color: var(--accent); }
+
+    .chat-messages {
+      padding: 16px; display: flex; flex-direction: column; gap: 12px;
+      height: 360px; overflow-y: auto; background: var(--bg);
+    }
+    .msg-row { display: flex; flex-direction: column; max-width: 88%; }
+    .msg-row.user { align-self: flex-start; }
+    .msg-row.bot { align-self: flex-end; }
+    .msg-bubble {
+      padding: 12px 14px; border-radius: 15px; font-size: 0.86rem; line-height: 1.55;
+      box-shadow: var(--shadow-sm);
+    }
+    .msg-row.user .msg-bubble {
+      background: var(--accent); color: #FFFFFF; border-end-start-radius: 4px;
+    }
+    [data-theme="dark"] .msg-row.user .msg-bubble { color: #052020; }
+    .msg-row.bot .msg-bubble {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text); border-end-end-radius: 4px;
+    }
+    .triage-tag {
+      display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; margin-bottom: 6px;
+    }
+    .triage-tag.red { background: var(--danger-soft); color: var(--danger); }
+    .triage-tag.amber { background: var(--warn-soft); color: var(--warn); }
+    .triage-tag.teal { background: var(--accent-soft); color: var(--accent); }
+    .msg-meta { font-size: 0.68rem; color: var(--text-muted); margin-top: 3px; display: flex; gap: 8px; align-items: center; }
+
+    .chat-input-bar {
+      display: flex; gap: 8px; padding: 12px 14px;
+      background: var(--surface); border-top: 1px solid var(--border);
+    }
+    .chat-input {
+      flex: 1; padding: 10px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface-2); font-size: 0.88rem;
+    }
+
+    /* Live SMS Phone Simulator */
+    .sms-panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-xl); padding: 20px; box-shadow: var(--shadow-md);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field-lbl { display: block; font-size: 0.76rem; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+    .text-input {
+      width: 100%; padding: 9px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-2); font-size: 0.86rem;
+    }
+    .sms-type-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+    .sms-type-btn {
+      padding: 8px 10px; border-radius: 10px; font-size: 0.78rem; font-weight: 600;
+      background: var(--surface-2); border: 1.5px solid var(--border); text-align: center;
+    }
+    .sms-type-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+    .phone-frame {
+      background: #0D171B; color: #ECF4F6; border-radius: 20px; padding: 14px;
+      border: 3px solid #233740; box-shadow: var(--shadow-md);
+    }
+    .phone-notch {
+      width: 66px; height: 5px; border-radius: 99px; background: #2A404A; margin: 0 auto 10px;
+    }
+    .phone-head {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.74rem; color: #8FA8B0; padding-bottom: 8px; border-bottom: 1px solid #1E3139;
+    }
+    .phone-sms-bubble {
+      margin-top: 10px; background: #16333A; border: 1px solid #24515A;
+      border-radius: 14px; padding: 11px 13px; font-size: 0.82rem; line-height: 1.55; color: #EAF8F6;
+    }
+
+    /* Timer & Checklist Grids */
+    .two-col { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 820px) { .two-col { grid-template-columns: 1.05fr 0.95fr; } }
+    .pos-stepper { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0; }
+    .pos-step {
+      padding: 12px 8px; border-radius: 12px; border: 1.5px solid var(--border);
+      background: var(--surface-2); text-align: center; font-size: 0.83rem; font-weight: 700;
+    }
+    .pos-step.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .log-list { list-style: none; display: flex; flex-direction: column; gap: 8px; max-height: 260px; overflow-y: auto; }
+    .log-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 12px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; font-size: 0.84rem;
+    }
+
+    .progress-bar-bg { height: 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); overflow: hidden; margin: 10px 0 16px; }
+    .progress-bar-fill { height: 100%; width: 0%; background: var(--accent); border-radius: 999px; transition: width 0.35s var(--ease); }
+    .check-item {
+      display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px;
+      border-radius: 12px; border: 1.5px solid var(--border); background: var(--surface-2); margin-bottom: 9px; cursor: pointer;
+    }
+    .check-item.done { border-color: var(--ok); background: var(--ok-soft); }
+    .check-box {
+      width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--border); background: var(--surface);
+      display: grid; place-items: center; flex-shrink: 0; margin-top: 2px; font-weight: 700; font-size: 0.8rem; color: #FFFFFF;
+    }
+    .check-item.done .check-box { background: var(--ok); border-color: var(--ok); }
+    .handoff-input {
+      width: 100%; min-height: 84px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface-2); padding: 12px; font-size: 0.88rem; resize: vertical; margin-top: 8px;
+    }
+    .baseline-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+    .baseline-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 520px) {
+      .baseline-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .baseline-span-full {
+        grid-column: 1 / -1;
+      }
+    }
+    .baseline-field { min-width: 0; }
+    .baseline-input {
+      width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.86rem;
+      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+    .baseline-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    /* Emergency AD Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 80; background: rgba(7, 15, 19, 0.74);
+      backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 580px; max-height: 90vh; overflow-y: auto;
+      background: var(--surface); border: 2px solid var(--danger); border-radius: var(--radius-xl);
+      padding: 22px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); animation: fadeUp 0.24s var(--ease);
+    }
+    .ad-step {
+      display: flex; align-items: flex-start; gap: 11px; padding: 11px 12px;
+      border-radius: 11px; background: var(--surface-2); border: 1.5px solid var(--border);
+      margin-bottom: 8px; cursor: pointer; font-size: 0.88rem;
+    }
+    .ad-step.done { border-color: var(--ok); background: var(--ok-soft); }
+    .ad-num {
+      width: 24px; height: 24px; border-radius: 50%; background: var(--danger); color: #FFFFFF;
+      font-size: 0.78rem; font-weight: 700; display: grid; place-items: center; flex-shrink: 0;
+    }
+    .ad-step.done .ad-num { background: var(--ok); }
+
+    /* Mobile Bottom Navigation */
+    .bottom-nav {
+      position: fixed; bottom: 0; inset-inline: 0; z-index: 50;
+      background: color-mix(in srgb, var(--surface) 94%, transparent);
+      backdrop-filter: blur(14px); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    }
+    @media (min-width: 920px) { .bottom-nav { display: none; } }
+    .bnav-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; padding: 6px 4px; border-radius: 10px; font-size: 0.68rem; font-weight: 600; color: var(--text-muted);
+    }
+    .bnav-btn.active { color: var(--accent); background: var(--accent-soft); }
+    .bnav-btn.ad-center { background: var(--danger); color: #FFFFFF; border-radius: 13px; font-weight: 700; }
+
+    /* Toast & Footer */
+    .toast {
+      position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%) translateY(16px);
+      background: var(--text); color: var(--bg); padding: 10px 18px; border-radius: 999px;
+      font-size: 0.84rem; font-weight: 600; opacity: 0; pointer-events: none; z-index: 95;
+      transition: opacity 0.22s var(--ease), transform 0.22s var(--ease);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .site-footer {
+      margin-top: 32px; padding: 18px 0 12px; border-top: 1px solid var(--border);
+      color: var(--text-muted); font-size: 0.78rem; text-align: center;
+    }
+
+    @media print {
+      .topbar, .bottom-nav, .hero-cta-row, .modal-backdrop, .toast, .chat-input-bar, .quick-chips { display: none !important; }
+      .view-section { display: block !important; }
+      body { background: #FFFFFF; color: #000000; padding: 0; }
+      .panel, .focus-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#view-home" class="brand" id="brandHomeLink">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M12 8v8M8 12h8"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">SpineSafe</div>
+          <div class="brand-sub" data-i18n="brandSub">منصة الوقاية المنزلية بعد إصابة الحبل الشوكي</div>
+        </div>
+      </a>
+
+      <div class="top-actions">
+        <button class="icon-btn" id="langBtn" aria-label="Toggle language">EN</button>
+        <button class="icon-btn" id="fontBtn" aria-label="Increase font size">A+</button>
+        <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+        <button class="ad-top-btn" id="openAdBtn">
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+          <span data-i18n="adBtn">طوارئ ارتفاع الضغط (911)</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="topbar-nav-row">
+      <div class="topbar-nav-inner">
+        <nav class="desktop-nav" aria-label="Main navigation">
+          <button class="nav-pill active" data-tab="home" data-i18n="navHome">الرئيسية</button>
+          <button class="nav-pill" data-tab="levels" data-i18n="navLevels">مستوى الإصابة</button>
+          <button class="nav-pill" data-tab="assistant" data-i18n="navAssistant">المرشد السريري و SMS</button>
+          <button class="nav-pill" data-tab="timer" data-i18n="navTimer">مؤقت تغيير الوضعية</button>
+          <button class="nav-pill" data-tab="checklist" data-i18n="navChecklist">المتابعة والتقرير</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <section id="view-home" class="view-section active">
+      <div class="hero-wrap">
+        <div class="hero-banner">
+          <div class="hero-content">
+            <div class="hero-pill">
+              <span>●</span>
+              <span data-i18n="heroBadge">مبني على الأدلة العلمية — PMC11840280</span>
+            </div>
+            <h1 data-i18n="heroTitle">رعاية الأهل لمريض الحبل الشوكي</h1>
+            <p data-i18n="heroDesc">
+              المستشفى ينقذ المرحلة الحرجة، والأهل هم خط الأمان الحقيقي في البيت.
+            </p>
+            <div class="hero-cta-row">
+              <button class="btn-hero-primary" id="heroGoAssistant" data-i18n="ctaAssist">اسأل المرشد السريري و SMS</button>
+              <button class="btn-hero-glass" id="heroGoLevels" data-i18n="ctaLevels">مستوى الإصابة وخريطة الضغط</button>
+              <button class="btn-hero-glass" id="heroGoTimer" data-i18n="ctaTimer">مؤقت تغيير الوضعية</button>
+              <button class="btn-danger" id="heroOpenAd" data-i18n="ctaAd">طوارئ ارتفاع الضغط (911)</button>
+            </div>
+          </div>
+
+          <div class="hero-glass-card">
+            <div class="glass-top">
+              <span data-i18n="nextTurnTitle">الوقت المتبقي لتغيير الوضعية</span>
+              <span class="glass-badge" id="heroTimerState" data-i18n="timerReady">جاهز</span>
+            </div>
+            <div class="hero-clock tabular" id="heroTimerClock">02:00:00</div>
+            <div class="glass-pos">
+              <span data-i18n="nextDirectionLbl">الجهة المقترحة:</span>
+              <strong id="heroNextPos">الجانب الأيمن</strong>
+            </div>
+            <div class="glass-stats">
+              <div class="glass-stat">
+                <strong class="tabular" id="heroChecklistScore">0 / 6</strong>
+                <span data-i18n="dailyProgressLbl">إنجاز القائمة اليومية</span>
+              </div>
+              <div class="glass-stat">
+                <strong class="tabular" id="heroTurnsToday">0</strong>
+                <span data-i18n="turnsLoggedLbl">مرات تغيير الوضعية اليوم</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE 6-PILLAR FOCUS DECK (Zero Clutter!) -->
+      <div class="sec-head">
+        <div>
+          <h2 data-i18n="pillarsTitle">الركائز الست للوقاية اليومية</h2>
+          <p data-i18n="pillarsSub">اختر ركيزة واحدة لاستعراض دور الأهل ودور المريض وعلامات الخطر بوضوح</p>
+        </div>
+      </div>
+
+      <div class="deck-grid">
+        <div class="deck-nav" id="pillarDeckNav"></div>
+        <div class="focus-card" id="pillarFocusCard"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 1B: INJURY LEVEL & BODY MAP ==================== -->
+    <section id="view-levels" class="view-section">
+      <div class="sec-head">
+        <div>
+          <h2 data-i18n="anatomyTitle">مستوى الإصابة وخريطة مناطق قُرَح الضغط</h2>
+          <p data-i18n="anatomySub">اضغط على مستوى الإصابة أو على أي نقطة في رسمة الجسم لعرض أولويات الأمان</p>
+        </div>
+      </div>
+
+      <div class="anatomy-grid">
+        <div class="panel">
+          <div class="level-pills" id="levelPills"></div>
+          <div class="level-detail-box" id="levelDetailBox"></div>
+        </div>
+
+        <div class="panel bodymap-wrap">
+          <strong style="font-size:0.88rem;" data-i18n="bodyMapTitle">نقاط الخطر (اضغط على أي دائرة)</strong>
+          <svg class="bodymap-svg" viewBox="0 0 220 340" role="img" aria-label="Pressure injury zones body map">
+            <circle cx="110" cy="36" r="22" fill="var(--surface-2)" stroke="var(--border)" stroke-width="2.5"/>
+            <rect x="99" y="58" width="22" height="16" rx="6" fill="var(--surface-2)" stroke="var(--border)" stroke-width="2"/>
+            <path d="M72 78 C72 70, 148 70, 148 78 L154 172 C154 182, 144 190, 136 190 L84 190 C76 190, 66 182, 66 172 Z" fill="var(--surface-2)" stroke="var(--border)" stroke-width="2.5"/>
+            <rect x="44" y="82" width="18" height="102" rx="9" fill="var(--surface-2)" stroke="var(--border)" stroke-width="2"/>
+            <rect x="158" y="82" width="18" height="102" rx="9" fill="var(--surface-2)" stroke="var(--border)" stroke-width="2"/>
+            <rect x="76" y="192" width="28" height="122" rx="13" fill="var(--surface-2)" stroke="var(--border)" stroke-width="2.5"/>
+            <rect x="116" y="192" width="28" height="122" rx="13" fill="var(--surface-2)" stroke="var(--border)" stroke-width="2.5"/>
+            <line x1="110" y1="62" x2="110" y2="178" stroke="var(--accent)" stroke-width="4" stroke-dasharray="5 4" stroke-linecap="round"/>
+            <g class="zone-dot" data-zone="occiput"><circle cx="110" cy="32" r="9" fill="var(--danger)" opacity="0.22"/><circle cx="110" cy="32" r="5" fill="var(--danger)"/></g>
+            <g class="zone-dot" data-zone="scapula"><circle cx="90" cy="104" r="9" fill="var(--warn)" opacity="0.24"/><circle cx="90" cy="104" r="5" fill="var(--warn)"/><circle cx="130" cy="104" r="9" fill="var(--warn)" opacity="0.24"/><circle cx="130" cy="104" r="5" fill="var(--warn)"/></g>
+            <g class="zone-dot" data-zone="sacrum"><circle cx="110" cy="168" r="11" fill="var(--danger)" opacity="0.24"/><circle cx="110" cy="168" r="6" fill="var(--danger)"/></g>
+            <g class="zone-dot" data-zone="ischium"><circle cx="90" cy="192" r="9" fill="var(--warn)" opacity="0.24"/><circle cx="90" cy="192" r="5" fill="var(--warn)"/><circle cx="130" cy="192" r="9" fill="var(--warn)" opacity="0.24"/><circle cx="130" cy="192" r="5" fill="var(--warn)"/></g>
+            <g class="zone-dot" data-zone="heels"><circle cx="90" cy="306" r="10" fill="var(--danger)" opacity="0.24"/><circle cx="90" cy="306" r="5.5" fill="var(--danger)"/><circle cx="130" cy="306" r="10" fill="var(--danger)" opacity="0.24"/><circle cx="130" cy="306" r="5.5" fill="var(--danger)"/></g>
+          </svg>
+          <div class="zone-info" id="zoneInfoBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: CLINICAL AI CHAT & LIVE FAMILY SMS ==================== -->
+    <section id="view-assistant" class="view-section">
+      <div class="sec-head">
+        <div>
+          <h2 data-i18n="assistTitle">المرشد السريري للأعراض وتنبيهات العائلة (SMS)</h2>
+          <p data-i18n="assistSub">اكتب سؤالك الطبي بحرية أو اختر عرضاً سريعاً، وجهّز رسائل SMS حية لأفراد العائلة المناوبين</p>
+        </div>
+      </div>
+
+      <div class="hub-grid">
+        <!-- Smart Clinical Triage Chat -->
+        <div class="chat-shell">
+          <div class="chat-header">
+            <div>
+              <strong style="font-size:0.98rem;" data-i18n="chatTitle">مساعد SpineSafe السريري</strong>
+              <div class="chat-header-sub" data-i18n="chatSub">توجيه تمريضي فوري مبني على PMC11840280 — لا يستبدل الطبيب</div>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <button class="icon-btn" id="aiKeyBtn" title="ربط Gemini AI" style="background:rgba(255,255,255,0.14); border-color:rgba(255,255,255,0.22); color:#FFF; padding:0 10px;" aria-label="Gemini AI Key"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg><span>AI</span></button>
+              <button class="icon-btn" id="clearChatBtn" style="background:rgba(255,255,255,0.14); border-color:rgba(255,255,255,0.22); color:#FFF;" data-i18n="btnClearChat">محادثة جديدة</button>
+            </div>
+          </div>
+
+          <div class="quick-chips" id="chatQuickChips"></div>
+          <div class="chat-messages" id="chatMessages"></div>
+
+          <form class="chat-input-bar" id="chatForm">
+            <input type="text" class="chat-input" id="chatInput" autocomplete="off" />
+            <button type="submit" class="btn-primary" id="chatSendBtn" data-i18n="btnSend">إرسال</button>
+          </form>
+        </div>
+
+        <!-- Live Family SMS Alert Simulator -->
+        <div class="sms-panel">
+          <div>
+            <strong style="font-size:1rem;" data-i18n="smsTitle">نظام رسائل SMS وتنبيهات العائلة</strong>
+            <p style="font-size:0.82rem; color:var(--text-muted); margin-top:3px;" data-i18n="smsSub">أدخل اسم ورقم فرد العائلة المناوب لمشاهدة معاينة حية وإرسال الرسالة مباشرة</p>
+          </div>
+
+          <div class="field-grid">
+            <div>
+              <label class="field-lbl" for="smsNameInput" data-i18n="smsNameLbl">اسم المناوب (الأهل)</label>
+              <input type="text" id="smsNameInput" class="text-input" />
+            </div>
+            <div>
+              <label class="field-lbl" for="smsPhoneInput" data-i18n="smsPhoneLbl">رقم الجوال (الأردن)</label>
+              <input type="tel" id="smsPhoneInput" class="text-input tabular" dir="ltr" placeholder="079XXXXXXX" />
+            </div>
+          </div>
+
+          <div>
+            <span class="field-lbl" data-i18n="smsTypeLbl">نوع رسالة التذكير:</span>
+            <div class="sms-type-row" id="smsTypeRow"></div>
+          </div>
+
+          <div class="phone-frame">
+            <div class="phone-notch"></div>
+            <div class="phone-head">
+              <span id="phoneRecipient">SpineSafe SMS</span>
+              <span class="tabular" id="phoneTime">الآن</span>
+            </div>
+            <div class="phone-sms-bubble" id="phoneSmsPreview"></div>
+          </div>
+
+          <div class="hero-cta-row" style="margin-top:2px;">
+            <a href="sms:" class="btn-primary" id="sendSmsLink" data-i18n="btnRealSms">إرسال SMS حقيقي</a>
+            <button class="btn-secondary" id="sendSmsWaBtn" data-i18n="btnWaSms">واتساب</button>
+            <button class="btn-secondary" id="copySmsBtn" data-i18n="btnCopySms">نسخ</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: TURNING TIMER ==================== -->
+    <section id="view-timer" class="view-section">
+      <div class="sec-head">
+        <div>
+          <h2 data-i18n="timerSecTitle">مؤقت تغيير الوضعية كل ساعتين</h2>
+          <p data-i18n="timerSecSub">يقترح الجهة التالية تلقائياً (يمين ← ظهر ← يسار) مع تنبيه صوتي وسجل يومي</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong data-i18n="countdownLbl">الوقت المتبقي</strong>
+            <span class="focus-badge" id="mainTimerState">جاهز</span>
+          </div>
+          <div class="tabular" id="mainTimerClock" style="font-size:2.7rem; font-weight:700; color:var(--accent); line-height:1.1; margin:8px 0 12px;">02:00:00</div>
+
+          <div style="font-size:0.84rem; color:var(--text-muted);" data-i18n="directionSeqLbl">تسلسل الجهات المقترح:</div>
+          <div class="pos-stepper" id="posStepper"></div>
+
+          <div class="hero-cta-row" style="margin-top:14px;">
+            <button class="btn-primary" id="startPauseBtn" data-i18n="btnStartTimer">▶ بدء المؤقت</button>
+            <button class="btn-secondary" id="logTurnBtn" data-i18n="btnLogTurn">✓ توثيق تغيير الوضعية</button>
+            <button class="btn-secondary" id="resetTimerBtn" data-i18n="btnResetTimer">↺ إعادة ضبط</button>
+            <button class="btn-secondary" id="demoBeepBtn" data-i18n="btnDemoTimer">تجربة التنبيه (5 ثوانٍ)</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <strong data-i18n="turnLogTitle">سجل تغيير الوضعية اليومي</strong>
+            <button class="icon-btn" id="clearLogsBtn" data-i18n="btnClear">مسح</button>
+          </div>
+          <ul class="log-list" id="turnLogList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: CHECKLIST & REPORT ==================== -->
+    <section id="view-checklist" class="view-section">
+      <div class="sec-head">
+        <div>
+          <h2 data-i18n="checkTitle">قائمة المتابعة اليومية (0/6) وملخص العيادة</h2>
+          <p data-i18n="checkSub">تابع الوقاية اليومية، اكتب ملاحظة تسليم الدور للعائلة، وشارك التقرير مع ممرض المركز الصحي</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong data-i18n="checkProgressLbl">التقدم اليومي</strong>
+            <strong class="tabular" id="checkCountText" style="color:var(--accent);">0 / 6</strong>
+          </div>
+          <div class="progress-bar-bg"><div class="progress-bar-fill" id="checkProgressBar"></div></div>
+          <div id="checklistContainer"></div>
+          <button class="icon-btn" id="resetChecklistBtn" style="margin-top:6px;" data-i18n="btnResetCheck">إعادة تصفير القائمة ليوم جديد</button>
+        </div>
+
+        <div class="panel">
+          <div class="baseline-box">
+            <strong style="font-size:0.92rem; display:block; margin-bottom:10px; color:var(--accent);" data-i18n="baselineTitle">بيانات المتابعة الأساسية (تُحفظ محلياً وتُطبع مع التقرير)</strong>
+            <div class="baseline-grid">
+              <div class="baseline-field">
+                <label class="field-lbl" for="baseBpInput" data-i18n="baseBpLbl">الضغط الطبيعي المعتاد</label>
+                <input type="text" id="baseBpInput" class="baseline-input" placeholder="110/70" dir="ltr" />
+              </div>
+              <div class="baseline-field">
+                <label class="field-lbl" for="basePhoneInput" data-i18n="basePhoneLbl">رقم التواصل الطبي</label>
+                <input type="tel" id="basePhoneInput" class="baseline-input" placeholder="079xxxxxxx" dir="ltr" />
+              </div>
+              <div class="baseline-field baseline-span-full">
+                <label class="field-lbl" for="baseClinicInput" data-i18n="baseClinicLbl">العيادة / الممرض</label>
+                <input type="text" id="baseClinicInput" class="baseline-input" placeholder="المركز الصحي / عيادة التأهيل" />
+              </div>
+            </div>
+          </div>
+          <strong style="font-size:1rem;" data-i18n="handoffTitle">ملاحظة تسليم الدور بين الأهل (Caregiver Handoff)</strong>
+          <p style="font-size:0.82rem; color:var(--text-muted); margin-top:4px;" data-i18n="handoffSub">مثال: أخذ مضاد التخثر الساعة 8 صباحاً وتم فحص القسطرة بدون انسداد</p>
+          <textarea id="handoffInput" class="handoff-input"></textarea>
+
+          <div class="hero-cta-row" style="margin-top:14px;">
+            <button class="btn-primary" id="saveHandoffBtn" data-i18n="btnSaveNote">حفظ الملاحظة</button>
+            <button class="btn-secondary" id="shareWhatsappBtn" data-i18n="btnShareWa">إرسال التقرير للعيادة (واتساب)</button>
+            <button class="btn-secondary" id="shareClinicSmsBtn" data-i18n="btnShareSms">إرسال SMS للعيادة</button>
+            <button class="btn-secondary" id="printReportBtn" data-i18n="btnPrint">طباعة ملخص العيادة</button>
+          </div>
+
+          <div class="alert-banner ok-tone" style="margin-top:16px;">
+            <span></span>
+            <span data-i18n="privacyNote">الخصوصية محفوظة 100%: جميع الملاحظات والأرقام تحفظ محلياً على جهازك فقط ولا تُرسل لأي خادم خارجي.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div data-i18n="footerLine1">SpineSafe — أداة دعم وتثقيف منزلي مبنية على Moreno-González & Ibarra (2024, PMC11840280).</div>
+      <div style="margin-top:4px;" data-i18n="footerLine2">تنبيه طبي: هذه المنصة تكمّل الرعاية الطبية والتمريضية ولا تستبدل الطبيب أو تعدّل جرعات الأدوية. مشروع تمريض البالغين — المجموعة 5.</div>
+    </footer>
+  </main>
+
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <button class="bnav-btn active" data-tab="home"><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span data-i18n="bHome">الرئيسية</span></button>
+    <button class="bnav-btn" data-tab="assistant"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span data-i18n="bAssist">المرشد</span></button>
+    <button class="bnav-btn ad-center" id="mobileAdBtn"><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><span data-i18n="bAd">طوارئ الضغط (911)</span></button>
+    <button class="bnav-btn" data-tab="timer"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></span><span data-i18n="bTimer">تغيير الوضعية</span></button>
+    <button class="bnav-btn" data-tab="checklist"><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><span data-i18n="bCheck">التقرير</span></button>
+  </nav>
+
+  <!-- INTERACTIVE AD EMERGENCY MODAL -->
+  <div class="modal-backdrop" id="adModal" role="dialog" aria-modal="true" aria-labelledby="adModalTitle">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h2 id="adModalTitle" style="color:var(--danger); font-size:1.15rem;" data-i18n="adModalTitle">بروتوكول طوارئ ارتفاع الضغط المفاجئ (AD)</h2>
+        <button class="icon-btn" id="closeAdBtn" aria-label="Close">✕</button>
+      </div>
+      <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:12px;" data-i18n="adModalSub">
+        حالة طارئة مهددة للحياة خاصة في الإصابات عند T6 أو أعلى. نفّذ الخطوات بالترتيب واضغط على كل خطوة عند إتمامها:
+      </p>
+      <div id="adStepsContainer"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:12px; padding:10px 14px; border-radius:12px; background:var(--surface-2); border:1px solid var(--border);">
+        <div>
+          <strong style="font-size:0.84rem; color:var(--text);" data-i18n="bpTimerLbl">مؤقت إعادة قياس ضغط الدم (كل 2–5 دقائق)</strong>
+          <div class="tabular" id="adBpClock" style="font-size:1.25rem; font-weight:700; color:var(--danger);">02:00</div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-secondary" id="adBpStartBtn" style="padding:7px 12px; font-size:0.8rem;" data-i18n="bpStartBtn">بدء دقيقتين</button>
+          <button class="icon-btn" id="adBpResetBtn" style="height:34px; font-size:0.78rem;" data-i18n="bpResetBtn">إعادة</button>
+        </div>
+      </div>
+      <div style="margin-top:12px; padding:12px 14px; border-radius:12px; background:var(--surface-2); border:1px solid var(--border);">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+          <strong style="font-size:0.84rem; color:var(--accent);" id="sbarBoxTitle">نص التبليغ السريع للطوارئ (نظام SBAR)</strong>
+          <button class="icon-btn" id="copySbarBtn" style="height:30px; font-size:0.76rem;">نسخ SBAR</button>
+        </div>
+        <div id="adSbarText" style="font-size:0.8rem; line-height:1.65; color:var(--text-muted); white-space:pre-line;"></div>
+      </div>
+      <div class="hero-cta-row" style="margin-top:14px;">
+        <a href="tel:911" class="btn-danger" data-i18n="call911">اتصال طوارئ فوري 911 (الدفاع المدني)</a>
+        <button class="btn-secondary" id="speakAdBtn" data-i18n="speakAd">قراءة الخطوات صوتياً</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = "spinesafe_v2_pro_state";
+    const DEFAULT_SECONDS = 7200;
+
+    let state = {
+      lang: "ar",
+      theme: "light",
+      fontLarge: false,
+      activeTab: "home",
+      selectedPillar: "skin",
+      selectedLevel: "c5_c8",
+      selectedZone: "sacrum",
+      secondsLeft: DEFAULT_SECONDS,
+      timerRunning: false,
+      posIndex: 0,
+      turns: [],
+      checklist: [false, false, false, false, false, false],
+      handoffNote: "", baseBp: "", baseClinic: "", basePhone: "",
+      adDone: [false, false, false, false, false, false],
+      smsName: "",
+      smsPhone: "",
+      smsType: "turn",
+      chatHistory: []
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (saved && typeof saved === "object") {
+        state = { ...state, ...saved, timerRunning: false };
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          lang: state.lang, theme: state.theme, fontLarge: state.fontLarge,
+          selectedPillar: state.selectedPillar, selectedLevel: state.selectedLevel,
+          posIndex: state.posIndex, turns: state.turns.slice(0, 20),
+          checklist: state.checklist, handoffNote: state.handoffNote, baseBp: state.baseBp, baseClinic: state.baseClinic, basePhone: state.basePhone,
+          smsName: state.smsName, smsPhone: state.smsPhone, smsType: state.smsType
+        }));
+      } catch (e) {}
+    }
+
+    const UI_TEXT = {
+      ar: {
+        brandSub: "منصة الوقاية المنزلية بعد إصابة الحبل الشوكي",
+        navHome: "الرئيسية", navLevels: "مستوى الإصابة", ctaLevels: "مستوى الإصابة وخريطة الضغط", bpTimerLbl: "مؤقت إعادة قياس ضغط الدم (كل 2–5 دقائق)", bpStartBtn: "بدء دقيقتين", bpResetBtn: "إعادة", baselineTitle: "بيانات المتابعة الأساسية (تُحفظ محلياً وتُطبع مع التقرير)", baseBpLbl: "الضغط الطبيعي المعتاد", baseClinicLbl: "العيادة / الممرض", basePhoneLbl: "رقم التواصل الطبي", navAssistant: "المرشد السريري و SMS", navTimer: "مؤقت تغيير الوضعية", navChecklist: "المتابعة والتقرير",
+        adBtn: "طوارئ ارتفاع الضغط (911)",
+        heroBadge: "مبني على الأدلة العلمية — PMC11840280",
+        heroTitle: "رعاية الأهل لمريض الحبل الشوكي",
+        heroDesc: "المستشفى ينقذ المرحلة الحرجة، والأهل هم خط الأمان الحقيقي في البيت.",
+        ctaAssist: " اسأل المرشد السريري و SMS", ctaTimer: "مؤقت تغيير الوضعية", ctaAd: " طوارئ ارتفاع الضغط (911)",
+        nextTurnTitle: "الوقت المتبقي لتغيير الوضعية", timerReady: "جاهز", timerRunning: "يعمل الآن", timerDone: "حان موعد تغيير الوضعية!",
+        nextDirectionLbl: "الجهة المقترحة:", dailyProgressLbl: "إنجاز القائمة اليومية", turnsLoggedLbl: "مرات تغيير الوضعية اليوم",
+        pillarsTitle: "الركائز الست للوقاية اليومية",
+        pillarsSub: "اختر ركيزة واحدة لاستعراض دور الأهل ودور المريض وعلامات الخطر بوضوح",
+        anatomyTitle: "مستوى الإصابة وخريطة مناطق قُرَح الضغط",
+        anatomySub: "اضغط على مستوى الإصابة أو على أي نقطة في رسمة الجسم لعرض أولويات الأمان",
+        bodyMapTitle: "نقاط الخطر (اضغط على أي دائرة)",
+        assistTitle: "المرشد السريري للأعراض وتنبيهات العائلة (SMS)",
+        assistSub: "اكتب سؤالك الطبي بحرية أو اختر عرضاً سريعاً، وجهّز رسائل SMS حية لأفراد العائلة المناوبين",
+        chatTitle: " مساعد SpineSafe السريري",
+        chatSub: "توجيه تمريضي فوري مبني على PMC11840280 — لا يستبدل الطبيب",
+        btnClearChat: "محادثة جديدة", btnSend: "إرسال",
+        chatPlaceholder: "اكتب سؤالك هنا (مثلاً: صداع شديد، تورم ساق، قسطرة، إفرازات تنفسية، تغيير الوضعية)...",
+        smsTitle: " نظام رسائل SMS وتنبيهات العائلة",
+        smsSub: "أدخل اسم ورقم فرد العائلة المناوب لمشاهدة معاينة حية وإرسال الرسالة مباشرة",
+        smsNameLbl: "اسم المناوب (الأهل)", smsPhoneLbl: "رقم الجوال (الأردن)", smsTypeLbl: "نوع رسالة التذكير:",
+        btnRealSms: " إرسال SMS حقيقي", btnWaSms: " واتساب", btnCopySms: " نسخ",
+        timerSecTitle: "مؤقت تغيير الوضعية كل ساعتين",
+        timerSecSub: "يقترح الجهة التالية تلقائياً (يمين ← ظهر ← يسار) مع تنبيه صوتي وسجل يومي",
+        countdownLbl: "الوقت المتبقي", directionSeqLbl: "تسلسل الجهات المقترح:",
+        btnStartTimer: "▶ بدء المؤقت", btnPauseTimer: "⏸ إيقاف مؤقت", btnLogTurn: "✓ توثيق تغيير الوضعية",
+        btnResetTimer: "↺ إعادة ضبط", btnDemoTimer: " تجربة التنبيه (5 ثوانٍ)",
+        turnLogTitle: "سجل تغيير الوضعية اليومي", btnClear: "مسح",
+        checkTitle: "قائمة المتابعة اليومية (0/6) وملخص العيادة",
+        checkSub: "تابع الوقاية اليومية، اكتب ملاحظة تسليم الدور للعائلة، وشارك التقرير مع ممرض المركز الصحي",
+        checkProgressLbl: "التقدم اليومي", btnResetCheck: "إعادة تصفير القائمة ليوم جديد",
+        handoffTitle: "ملاحظة تسليم الدور بين الأهل (Caregiver Handoff)",
+        handoffSub: "مثال: أخذ مضاد التخثر الساعة 8 صباحاً وتم فحص القسطرة بدون انسداد",
+        btnSaveNote: " حفظ الملاحظة", btnShareWa: "إرسال التقرير للعيادة (واتساب)", btnShareSms: "إرسال SMS للعيادة", btnPrint: " طباعة ملخص العيادة",
+        privacyNote: "الخصوصية محفوظة 100%: جميع الملاحظات والأرقام تحفظ محلياً على جهازك فقط ولا تُرسل لأي خادم خارجي.",
+        footerLine1: "SpineSafe — أداة دعم وتثقيف منزلي مبنية على Moreno-González & Ibarra (2024, PMC11840280).",
+        footerLine2: "تنبيه طبي: هذه المنصة تكمّل الرعاية الطبية والتمريضية ولا تستبدل الطبيب أو تعدّل جرعات الأدوية. مشروع تمريض البالغين — المجموعة 5.",
+        bHome: "الرئيسية", bAssist: "المرشد", bAd: "طوارئ الضغط (911)", bTimer: "تغيير الوضعية", bCheck: "التقرير",
+        adModalTitle: " بروتوكول طوارئ ارتفاع الضغط المفاجئ (AD)",
+        adModalSub: "حالة طارئة مهددة للحياة خاصة في الإصابات عند T6 أو أعلى. نفّذ الخطوات بالترتيب واضغط على كل خطوة عند إتمامها:",
+        call911: " اتصال طوارئ فوري 911 (الدفاع المدني)", speakAd: " قراءة الخطوات صوتياً",
+        positions: ["الجانب الأيمن", "الظهر (وسادة تحت الساقين)", "الجانب الأيسر"],
+        emptyLog: "لم يتم توثيق أي تغيير وضعية بعد. اضغط «توثيق تغيير الوضعية» بعد كل تغيير وضعية.",
+        caregiverLbl: "دور الأهل في البيت:", patientLbl: "دور المريض:", redFlagLbl: " علامة الخطر والتحرك الفوري:",
+        listenBtn: " استمع للتعليمات", prevBtn: "السابق", nextBtn: "التالي"
+      },
+      en: {
+        brandSub: "Home Prevention After Spinal Cord Injury",
+        navHome: "Home", navLevels: "Injury Level", ctaLevels: "Injury Level & Body Map", bpTimerLbl: "BP Re-Check Timer (Every 2–5 min)", bpStartBtn: "Start 2 Min", bpResetBtn: "Reset", baselineTitle: "Patient Baseline & Clinic Info (Saved Locally for Print)", baseBpLbl: "Usual Baseline BP", baseClinicLbl: "Clinic / Nurse", basePhoneLbl: "Clinical Contact", navAssistant: "Clinical Guide & SMS", navTimer: "Repositioning Timer", navChecklist: "Checklist & Report",
+        adBtn: "High BP Emergency (911)",
+        heroBadge: "Evidence-Based — PMC11840280",
+        heroTitle: "Calm, Safe Home Care for Spinal Cord Injury Families & Patients",
+        heroDesc: "The hospital saves the critical phase; family is the true line of safety at home.",
+        ctaAssist: " Open AI Chat & SMS", ctaTimer: "Turning Timer", ctaAd: " High BP Emergency (911)",
+        nextTurnTitle: "Next Repositioning Countdown", timerReady: "Ready", timerRunning: "Running", timerDone: "Time to Turn!",
+        nextDirectionLbl: "Suggested Position:", dailyProgressLbl: "Daily Checklist", turnsLoggedLbl: "Turns Logged Today",
+        pillarsTitle: "1. Six Daily Prevention Pillars",
+        pillarsSub: "Select one pillar at a time to view caregiver roles, patient roles, and red flags calmly without clutter",
+        anatomyTitle: "2. Injury Level & Pressure-Injury Body Map",
+        anatomySub: "Tap an injury level or any dot on the body map to see home safety priorities",
+        bodyMapTitle: "High-Risk Zones (Tap any dot)",
+        assistTitle: "Clinical AI Triage Chat & Live Family SMS Alerts",
+        assistSub: "Type any home-care question freely or tap a quick symptom, and send live family SMS reminders",
+        chatTitle: " SpineSafe Clinical Assistant",
+        chatSub: "Instant nursing guidance grounded in PMC11840280 — complements your physician",
+        btnClearChat: "New Chat", btnSend: "Send",
+        chatPlaceholder: "Ask anything (e.g., headache, swollen leg, catheter, mucus, turning)...",
+        smsTitle: " Live Family SMS & Caregiver Alerts",
+        smsSub: "Enter your family caregiver's name and phone number to preview and send live SMS alerts",
+        smsNameLbl: "Caregiver Name", smsPhoneLbl: "Mobile Number", smsTypeLbl: "Reminder Type:",
+        btnRealSms: " Send Real SMS", btnWaSms: " WhatsApp", btnCopySms: " Copy",
+        timerSecTitle: "2-Hour Repositioning Timer",
+        timerSecSub: "Automatically rotates positions (Right → Back → Left) with an audio chime and daily log",
+        countdownLbl: "Time Remaining", directionSeqLbl: "Automatic Position Sequence:",
+        btnStartTimer: "▶ Start Timer", btnPauseTimer: "⏸ Pause", btnLogTurn: "✓ Log Turn",
+        btnResetTimer: "↺ Reset", btnDemoTimer: " Test Chime (5s)",
+        turnLogTitle: "Daily Repositioning Log", btnClear: "Clear",
+        checkTitle: "Daily Home Checklist (0/6) & Clinic Summary",
+        checkSub: "Track daily prevention, leave caregiver handoff notes, and share summaries with your nurse",
+        checkProgressLbl: "Daily Progress", btnResetCheck: "Reset for New Day",
+        handoffTitle: "Caregiver Shift Handoff Note",
+        handoffSub: "Example: Anticoagulant taken at 8:00 AM, catheter draining clearly",
+        btnSaveNote: " Save Note", btnShareWa: " Share via WhatsApp", btnPrint: " Print Clinic Summary",
+        privacyNote: "100% Private: All logs, notes, and numbers stay locally on your device and are never uploaded.",
+        footerLine1: "SpineSafe — Home educational support grounded in Moreno-González & Ibarra (2024, PMC11840280).",
+        footerLine2: "Medical notice: Complements professional care; never alters prescriptions or replaces a physician. Adult Health Nursing — Group 5.",
+        bHome: "Home", bAssist: "AI Chat", bAd: "AD 911", bTimer: "Timer", bCheck: "Report",
+        adModalTitle: " Autonomic Dysreflexia (AD) Emergency Protocol",
+        adModalSub: "Life-threatening emergency (especially at/above T6). Tap each step as you complete it:",
+        call911: " Call Emergency 911 Immediately", speakAd: " Read Steps Aloud",
+        positions: ["Right Side", "Back (Pillow Under Legs)", "Left Side"],
+        emptyLog: "No turns logged yet. Tap 'Log Turn' after each position change.",
+        caregiverLbl: "Caregiver Role:", patientLbl: "Patient Role:", redFlagLbl: " Red Flag & Immediate Action:",
+        listenBtn: " Listen", prevBtn: "Previous", nextBtn: "Next"
+      }
+    };
+
+    const PILLARS = [
+      {
+        id: "skin", icon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5"/><path d="M2 15h20"/><path d="M6 11V8a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3"/></svg>', urgent: false,
+        ar: { short: "قُرَح الضغط", title: "1. الوقاية من قُرَح الضغط (Pressure Injuries)", badge: "تغيير الوضعية كل ساعتين", caregiver: "تغيير وضعية المريض كل 2 إلى 4 ساعات، فحص المناطق العظمية (العُصعُص، الكعبان، عظام الجلوس) يومياً، الحفاظ على نظافة الجلد وجفافه، واستخدام فرشة طبية هوائية أو جل.", patient: "متابعة مواعيد تغيير الوضعية، تخفيف الضغط أثناء الجلوس على الكرسي المتحرك كل 15–30 دقيقة، والإبلاغ عن أي رطوبة أو ألم.", red: "احمرار مستمر لا يزول بعد 30 دقيقة، بثرة جلدية، أو تسلّخ ← تخفيف الضغط فوراً وإبلاغ الممرض خلال 24 ساعة." },
+        en: { short: "Pressure Injuries", title: "1. Pressure Injury Prevention", badge: "Every 2 Hours", caregiver: "Reposition every 2 to 4 hours, inspect sacrum/heels/ischium daily, keep skin clean and dry, and use air/gel mattresses.", patient: "Track turn intervals, perform wheelchair weight shifts every 15–30 min, and report moisture or discomfort.", red: "Persistent redness (>30 min), blister, or skin break → offload pressure immediately and notify nurse within 24h." }
+      },
+      {
+        id: "ad", icon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>', urgent: true,
+        ar: { short: "ارتفاع الضغط AD", title: "2. ارتفاع الضغط اللاإرادي المفاجئ (AD)", badge: "طارئ فوق T6", caregiver: "إجلاس المريض فوراً بوضعية منتصبة، إرخاء الملابس والأربطة الضاغطة، التحقق من سلامة مسار القسطرة البولية وتفادي امتلاء المثانة أو الأمعاء، والاتصال بـ 911 عند استمرار الأعراض.", patient: "الإبلاغ الفوري عن أي صداع نابض مفاجئ، تعرّق غزير فوق مستوى الإصابة، أو تشوّش في الرؤية.", red: "صداع نابض شديد مع تعرّق واحمرار وارتفاع حاد في ضغط الدم ← حالة طارئة فورية (اتصل بـ 911)." },
+        en: { short: "High BP (911)", title: "2. Autonomic Dysreflexia (AD)", badge: "Urgent ≥T6", caregiver: "Sit patient upright immediately, loosen tight clothes, check catheter tubing for kinks or bladder/bowel triggers, call 911 if persistent.", patient: "Report sudden pounding headache, profuse sweating, or blurred vision immediately.", red: "Throbbing headache + sweating/flushing + acute high BP → life-threatening emergency (Call 911)." }
+      },
+      {
+        id: "uti", icon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>', urgent: false,
+        ar: { short: "المسالك البولية", title: "3. الوقاية من التهابات المسالك البولية (UTI)", badge: "سلامة القسطرة", caregiver: "الالتزام بتعقيم اليدين، إبقاء كيس التصريف البولي دون مستوى المثانة، تطبيق برنامج التفريغ الموصوف، وتجنّب القسطرة طويلة الأمد غير الضرورية.", patient: "تناول السوائل وفق التوصية الطبية ومراقبة صفاء ولون ورائحة البول يومياً.", red: "حمى أو قشعريرة، تعكّر البول أو تغيّر رائحته ← تقييم طبي عاجل لتفادي الإنتان البولي (Urosepsis)." },
+        en: { short: "Urinary Care", title: "3. Urinary Tract Infection (UTI) Prevention", badge: "Catheter Safety", caregiver: "Strict hand hygiene, keep drainage bag below bladder level, follow prescribed bladder program, avoid unnecessary long-term catheters.", patient: "Drink medically permitted fluids and check daily urine color and clarity.", red: "Fever, chills, cloudy/foul urine → prompt medical evaluation (15% urosepsis mortality risk)." }
+      },
+      {
+        id: "dvt", icon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>', urgent: true,
+        ar: { short: "تجلّط الساق DVT", title: "4. تجلّط أوردة الساق العميق والانصمام الرئوي (DVT / PE)", badge: "يُمنع التدليك!", caregiver: "الانتظام على مضادات التخثر الموصوفة (حتى 3 أشهر عادةً) وتمارين الأطراف السفلية اللطيفة، وفحص الساقين يومياً لأي تفاوت في الحجم أو الحرارة.", patient: "الالتزام بالجرعة الموصوفة والإبلاغ الفوري عن أي تورم أحادي أو ألم أو ضيق تنفس مفاجئ.", red: "تورم ساق واحدة أو دفؤها أو احمرارها ← يُمنع تدليك الساق منعاً باتاً؛ ثبّت الطرف وتوجه للطوارئ فوراً." },
+        en: { short: "DVT / Clots", title: "4. DVT & Pulmonary Embolism Prevention", badge: "No Massage!", caregiver: "Follow prescribed anticoagulants (often up to 3 months) and gentle leg exercises; check both legs daily for swelling or warmth.", patient: "Take prescribed anticoagulants consistently and report leg swelling or sudden shortness of breath.", red: "One-sided leg swelling, warmth, or redness → DO NOT massage! Keep limb still and seek urgent care." }
+      },
+      {
+        id: "resp", icon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10"/><path d="M12 8c-3.5 0-6 2.5-6 7.5 0 2.5 1.5 4.5 3.5 4.5 1.5 0 2.5-1 2.5-3"/><path d="M12 8c3.5 0 6 2.5 6 7.5 0 2.5-1.5 4.5-3.5 4.5-1.5 0-2.5-1-2.5-3"/></svg>', urgent: false,
+        ar: { short: "العناية التنفسية", title: "5. العناية التنفسية والوقاية من الالتهاب الرئوي", badge: "أولوية عنقية", caregiver: "تطبيق تمارين التنفس العميق والسعال المُساعَد وفق إرشادات العلاج الطبيعي، والحفاظ على وضعية شبه منتصبة لتسهيل تصريف الإفرازات التنفسية.", patient: "الانتظام على تمارين التنفس اليومية والإبلاغ الفوري عن أي ضيق في التنفس أو تراكم إفرازات كثيفة.", red: "ضيق تنفس واضح، ضعف السعال مع إفرازات كثيفة، أو هبوط إشباع الأكسجين عن 92% ← تقييم طبي عاجل." },
+        en: { short: "Breathing Care", title: "5. Respiratory & Pneumonia Protection", badge: "Key in Cervical", caregiver: "Assist prescribed deep-breathing exercises and assisted coughing; keep upright positioning to prevent mucus buildup.", patient: "Practice daily breathing exercises and report breathing difficulty or thick secretions.", red: "Shortness of breath, weak cough, or O2 saturation below 92% → urgent medical assessment." }
+      },
+      {
+        id: "mobility", icon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M7 10h10"/><path d="M12 10v6l-3 5"/><path d="M12 16l3 5"/></svg>', urgent: false,
+        ar: { short: "الجلوس والمدى الحركي", title: "6. الجلوس التدريجي والوقاية من هبوط الضغط الانتصابي", badge: "هبوط الضغط", caregiver: "التدرّج في رفع مستوى السرير والجلوس لتفادي هبوط الضغط الانتصابي، وتطبيق تمارين المدى الحركي للمفاصل يومياً بلطف.", patient: "المشاركة في التمارين الموصوفة وإبلاغ الأهل فوراً عند الشعور بدوار أو عدم اتزان أثناء الجلوس.", red: "دوار شديد أو تشوّش رؤية عند الجلوس ← الإرجاع التدريجي للوضع المائل ومراجعة الطبيب أو الممرض." },
+        en: { short: "Sitting & Mobility", title: "6. Gradual Sitting & Joint Mobility", badge: "Orthostatic", caregiver: "Elevate head and transition to sitting gradually to avoid orthostatic blood pressure drops; perform gentle range-of-motion exercises.", patient: "Participate in prescribed mobility exercises and report dizziness immediately.", red: "Dizziness or lightheadedness on sitting → recline gradually and review with nurse/physician." }
+      }
+    ];
+
+    const LEVELS = [
+      { id: "c1_c4", highRisk: true, ar: { name: "أعلى الرقبة", code: "C1 – C4", desc: "أعلى أولوية للتنفس وحماية مجرى الهواء لأن العصب الحجابي يتأثر فوق C5. يحتاج مساعدة كاملة بتغيير الوضعية ومراقبة لصيقة لـ AD.", alert: "تنبيه مضاعف: خطر مرتفع لضعف التنفس وطوارئ ارتفاع الضغط المفاجئ (AD فوق T6)." }, en: { name: "Upper Neck", code: "C1 – C4", desc: "Highest respiratory priority (diaphragm/phrenic control affected above C5). Requires full turning help and strict AD monitoring.", alert: "High Alert: Elevated respiratory and Autonomic Dysreflexia risk (above T6)." } },
+      { id: "c5_c8", highRisk: true, ar: { name: "أسفل الرقبة", code: "C5 – C8", desc: "قد توجد حركة جزئية بالذراعين، لكن السعال أضعف وخطر الالتهاب الرئوي وAD مرتفع. الأولوية: تغيير الوضعية كل ساعتين، التنفس، وفحص القسطرة.", alert: "تنبيه مضاعف: إصابة فوق T6 — راقب الصداع النابض والتعرق وصعوبة التنفس." }, en: { name: "Lower Neck", code: "C5 – C8", desc: "Partial arm movement may remain, but cough is weaker with high pneumonia and AD risk. Focus: 2h turning, breathing, and catheter checks.", alert: "High Alert: Above T6 — watch closely for AD symptoms and weak coughing." } },
+      { id: "t1_t6", highRisk: true, ar: { name: "أعلى الظهر", code: "T1 – T6", desc: "حركة اليدين سليمة غالباً للمشاركة برفع الوزن، لكن خطر AD وهبوط الضغط عند الجلوس يبقى قائماً.", alert: "تنبيه مضاعف: إصابة عند أو فوق T6 — احفظ خطوات طوارئ الضغط (911) الـ 6 دائماً." }, en: { name: "Upper Back", code: "T1 – T6", desc: "Hand function usually preserved for weight shifts, while AD and orthostatic hypotension on sitting remain priorities.", alert: "High Alert: At or above T6 — keep AD emergency steps accessible." } },
+      { id: "t7_t12", highRisk: false, ar: { name: "منتصف الظهر", code: "T7 – T12", desc: "التنفس وثبات الجذع أفضل بكثير. التركيز المنزلي على حماية جلد العصعص والكعبين، الوقاية من التهابات المسالك، ومنع الجلطات.", alert: "ملاحظة أمان: خطر AD أقل هنا، لكن فحص الجلد ومنع تدليك الساق المتورمة أساسيان." }, en: { name: "Mid-Back", code: "T7 – T12", desc: "Stronger breathing and trunk stability. Primary focus: sacral/heel skin protection, UTI prevention, and DVT monitoring.", alert: "Safety Note: Lower AD risk, but daily skin checks and DVT rules remain key." } },
+      { id: "l1_s5", highRisk: false, ar: { name: "أسفل الظهر", code: "L1 – S5", desc: "استقلالية أعلى في الحركة اليومية. ركّز على فحص القدمين وعظام الجلوس يومياً بالمرآة، نظافة المثانة، وتمارين المفاصل.", alert: "ملاحظة أمان: راقب أي احمرار في عظام الجلوس أو الكعبين وأي عكورة في البول." }, en: { name: "Lower Back", code: "L1 – S5", desc: "Higher independence. Focus on daily mirror skin checks of sitting bones/heels, clean bladder care, and mobility.", alert: "Safety Note: Inspect ischium and heels daily and watch urine clarity." } }
+    ];
+
+    const ZONES = {
+      occiput: { ar: { title: "مؤخرة الرأس (Occiput)", text: "معرضة للضغط عند الاستلقاء الطويل. استخدم وسادة طبية ناعمة وافحص الجلد يومياً." }, en: { title: "Occiput (Back of Head)", text: "At risk during prolonged supine lying. Use a soft pillow and inspect skin daily." } },
+      scapula: { ar: { title: "لوحا الكتف (Scapulae)", text: "افحص المنطقة عند كل تغيير للوضعية وحافظ على الملاءة مشدودة وخالية من التجاعيد." }, en: { title: "Scapulae (Shoulder Blades)", text: "Check at each turn and keep bed sheets smooth and wrinkle-free." } },
+      sacrum: { ar: { title: "أسفل الظهر / العصعص (Sacrum) — الأعلى خطراً", text: "أكثر منطقة شيوعاً لقُرَح الضغط. التزم بتغيير الوضعية كل ساعتين واستخدم فرشة هوائية أو جل." }, en: { title: "Sacrum — Highest Risk", text: "Most common pressure ulcer zone. Reposition every 2 hours and use air/gel mattresses." } },
+      ischium: { ar: { title: "عظام الجلوس (Ischium)", text: "تتأثر أثناء الجلوس الطويل. استخدم وسادة طبية مخصصة وارفع الوزن كل 15–30 دقيقة." }, en: { title: "Ischium (Sitting Bones)", text: "High pressure during wheelchair sitting. Use a medical cushion and shift weight regularly." } },
+      heels: { ar: { title: "الكعبان (Heels)", text: "ارفع الكعبين عن السرير بوسادة تحت الساقين وافحصهما يومياً لأي احمرار أو بثرة جلدية." }, en: { title: "Heels", text: "Float heels off the mattress with a pillow under calves and inspect daily." } }
+    };
+
+    const CHECKLIST_ITEMS = [
+      { ar: "تم تغيير وضعية المريض كل ساعتين وفحص المناطق العظمية المعرّضة للضغط (العُصعُص، الكعبان، عظام الجلوس)", en: "Repositioned every 2 hours and checked sacrum, heels, and ischium" },
+      { ar: "تم التأكد من عدم وجود محفزات AD (قسطرة، ملابس ضيقة، امتلاء مثانة)", en: "Checked AD triggers (catheter kinks, tight clothes, bladder/bowel)" },
+      { ar: "تم الالتزام بغسل اليدين ونظافة القسطرة ومراقبة صفاء البول", en: "Followed hand hygiene, clean catheter care, and urine clarity check" },
+      { ar: "تم فحص الساقين لأي تورم أو سخونة (مع منع التدليك) والالتزام بالدواء", en: "Checked legs for swelling/warmth (no massage) and took prescribed meds" },
+      { ar: "تم تنفيذ تمارين التنفس والسعال المساعد الموصوفة", en: "Completed prescribed breathing exercises and assisted coughing" },
+      { ar: "تم الجلوس تدريجياً دون دوار وتطبيق تمارين حركة المفاصل", en: "Performed gradual sitting without dizziness and range-of-motion exercises" }
+    ];
+
+    const AD_STEPS = [
+      { ar: "أجلس المريض فوراً بزاوية قائمة (90 درجة إن أمكن) لخفض ضغط الدم.", en: "Sit the patient upright immediately (90° if possible) to help lower blood pressure." },
+      { ar: "فك أي ملابس ضيقة، حزام، جوارب ضاغطة، أو أربطة على الساقين.", en: "Loosen tight clothing, belts, abdominal binders, or leg straps." },
+      { ar: "افحص أنبوب القسطرة البولية فوراً: هل هو ملتوي أو مسدود أو الكيس ممتلئ؟", en: "Inspect urinary catheter tubing immediately for kinks, blockage, or an overfull bag." },
+      { ar: "تحقق من وجود إمساك شديد أو محفز جلدي (جسم صلب تحت المريض أو حرق).", en: "Check for bowel impaction or skin triggers (hard object under patient)." },
+      { ar: "راقب الأعراض (الصداع، التعرق، تشوّش الرؤية) ولا تترك المريض وحده أبداً.", en: "Monitor symptoms (headache, sweating, vision) and never leave the patient alone." },
+      { ar: "إذا لم تتحسن الأعراض خلال دقائق أو كانت شديدة: اتصل بـ 911 فوراً.", en: "If symptoms persist for minutes or are severe: call 911 immediately." }
+    ];
+
+    const QUICK_CHIPS = [
+      { q_ar: "يعاني المريض من صداع نابض وتعرّق غزير مفاجئ", q_en: "Patient has throbbing headache and heavy sweating", lbl_ar: "صداع وتعرق (AD)", lbl_en: "Headache & Sweating" },
+      { q_ar: "يوجد تورم ودفء في ساق واحدة", q_en: "One leg is swollen and warm", lbl_ar: "تورم ساق واحدة", lbl_en: "Swollen Leg (DVT)" },
+      { q_ar: "ظهر احمرار في أسفل الظهر أو الكعب", q_en: "There is redness on the lower back or heel", lbl_ar: "احمرار بالجلد", lbl_en: "Skin Redness" },
+      { q_ar: "عنده حرارة وتعكّر البول والقسطرة", q_en: "Fever and cloudy urine with catheter", lbl_ar: "حرارة وتعكّر البول", lbl_en: "Fever & Cloudy Urine" },
+      { q_ar: "ضيق نفس وإفرازات تنفسية كثيفة", q_en: "Shortness of breath and thick mucus", lbl_ar: "‍ ضيق تنفس وإفرازات", lbl_en: "‍ Breathing & Mucus" },
+      { q_ar: "يشعر المريض بدوار عند الجلوس التدريجي", q_en: "Feels dizzy when sitting upright", lbl_ar: "دوار عند الجلوس", lbl_en: "Dizziness on Sitting" }
+    ];
+
+    const SMS_TYPES = [
+      { id: "turn", ar: "تذكير تغيير الوضعية", en: "Turn Alert" },
+      { id: "cath", ar: "فحص القسطرة", en: "Catheter Check" },
+      { id: "med", ar: "مضاد التخثر", en: "Anticoagulant" },
+      { id: "emerg", ar: "تنبيه طوارئ", en: "Emergency" }
+    ];
+
+    // =========================================================================
+    // SMART CLINICAL TRIAGE ENGINE (Grounded strictly in PMC11840280 & WHO 2024)
+    // =========================================================================
+    function normalizeArabic(str) {
+      return (str || "")
+        .toLowerCase()
+        .replace(/[\u064B-\u065F\u0670]/g, "")
+        .replace(/[أإآ]/g, "ا")
+        .replace(/ة/g, "ه")
+        .replace(/ى/g, "ي")
+        .replace(/ضهر/g, "ظهر");
+    }
+
+    function analyzeClinicalQuery(rawText) {
+      const q = normalizeArabic(rawText);
+      const ar = state.lang === "ar";
+      const rank = { red: 3, amber: 2, teal: 1 };
+
+      const RULES = [
+        {
+          id: "ad", priority: 10, level: "red", showAdBtn: true,
+          re: /صداع|تعرق|عرق|ضغط مرتفع|ضغطه عالي|تشوش رؤي|زغلل|احمرار وجه|headache|sweat|\bad\b|dysreflexia|flush|blur|high bp/,
+          badge_ar: "طوارئ فورية — اشتباه ارتفاع الضغط اللاإرادي (AD)",
+          badge_en: "IMMEDIATE EMERGENCY — Suspected AD (Call 911)",
+          ar: "هذه علامات كلاسيكية لارتفاع الضغط المفاجئ (AD) خاصة في الإصابات عند T6 أو أعلى:\n• أجلس المريض فوراً بزاوية قائمة وفك أي ملابس ضيقة أو حزام.\n• افحص أنبوب القسطرة فوراً لأي التواء أو انسداد (امتلاء المثانة هو المحفّز الأشهر).\n• قِس الضغط كل 2–5 دقائق، وإذا لم يتحسن فوراً اتصل بـ 911.",
+          en: "Classic signs of Autonomic Dysreflexia (AD), especially at/above T6:\n• Sit upright immediately and loosen tight clothing.\n• Check urinary catheter tubing immediately for kinks or obstruction.\n• Recheck BP every 2–5 min; call 911 immediately if not resolving."
+        },
+        {
+          id: "chest", priority: 10, level: "red", showAdBtn: true,
+          re: /الم صدر|وجع صدر|صدره|خفقان|ازرقاق|شفايفه زرق|شفايف زرق|chest pain|palpitation|cyanosis|blue lips/,
+          badge_ar: "طوارئ فورية — أعراض صدرية أو قلبية",
+          badge_en: "IMMEDIATE EMERGENCY — Chest / Cardiac Alert",
+          ar: "ألم الصدر أو ازرقاق الشفاه أو الخفقان المفاجئ قد يشير إلى انصمام رئوي (PE) أو طارئ قلبي:\n• اتصل بـ 911 فوراً ولا تنتظر.\n• أبقِ المريض بوضعية نصف جالس إذا كان واعياً وفك الملابس الضيقة حول الصدر.",
+          en: "Chest pain, bluish lips, or sudden palpitations may indicate PE or a cardiac emergency:\n• Call 911 immediately.\n• Keep semi-upright if conscious and loosen tight clothing."
+        },
+        {
+          id: "dvt", priority: 9, level: "red", showAdBtn: false,
+          re: /تورم|وارم|ورم|ساق|رجل|جلط|تدليك|مساج|dvt|swollen|swelling|calf|clot|massage|leg/,
+          badge_ar: "تقييم عاجل — اشتباه جلطة ساق (DVT)",
+          badge_en: "URGENT EVALUATION — Suspected DVT",
+          ar: "تحذير سريري حاسم (PMC11840280):\n• ممنوع تماماً تدليك أو فرك الساق المتورمة لأن التدليك قد يحرّك الجلطة نحو الرئة.\n• أبقِ الساق ساكنة بدون كمادات ساخنة، وتوجّه للطوارئ أو الطبيب اليوم.\n• إذا رافقها ضيق نفس أو ألم صدر اتصل بـ 911 فوراً.",
+          en: "Critical warning (PMC11840280):\n• NEVER massage a swollen leg (risk of dislodging a clot to the lungs).\n• Keep leg still and seek urgent physician/ER evaluation today.\n• Call 911 if shortness of breath or chest pain appears."
+        },
+        {
+          id: "resp", priority: 9, level: "red", showAdBtn: false,
+          re: /ضيق نفس|ضيق تنفس|تنفس|مخنوق|افرازات|بلغم|كح|سعال|رئه|اكسجين|breath|mucus|cough|oxygen|pneumonia|secretion/,
+          badge_ar: "تنبيه تنفسي — أولوية عالية",
+          badge_en: "RESPIRATORY ALERT — High Priority",
+          ar: "حماية التنفس أولوية كبرى بعد إصابة الحبل الشوكي:\n• ساعد المريض على وضعية جلوس مريحة لفتح مجرى التنفس.\n• طبّق تمارين التنفس العميق والسعال المساعد الموصوفة من العلاج الطبيعي (الهدف SpO2 > 92%).\n• عند ضيق النفس الشديد أو هبوط الأكسجين عن 92% اتصل بـ 911 فوراً.",
+          en: "Airway & breathing protection is top priority in SCI:\n• Assist comfortable upright positioning.\n• Use prescribed deep-breathing/assisted cough techniques (target SpO2 > 92%).\n• Call 911 immediately for severe distress or SpO2 < 92%."
+        },
+        {
+          id: "back_pain", priority: 8, level: "amber", showAdBtn: false,
+          re: /ظهر|رقب|عمود فقري|فقرات|كتف|عصعص|back pain|neck pain|spine|vertebra/,
+          badge_ar: "تقييم ألم الظهر أو الرقبة",
+          badge_en: "BACK / NECK PAIN ASSESSMENT",
+          ar: "بالنسبة لألم الظهر أو الرقبة لدى مريض إصابة الحبل الشوكي:\n• افحص جلد الظهر والعُصعُص فوراً للتأكد من عدم وجود احمرار أو بداية قرحة ضغط، وخفّف الضغط بتغيير الوضعية بلطف.\n• تجنّب أي لفّ مفاجئ أو سحب قوي للظهر أو الرقبة أو تدليك عنيف.\n• إذا كان الألم جديداً وشديداً، أو رافقه ضعف حركة جديد أو تنميل متزايد أو حرارة، تواصل مع الطبيب اليوم (واتصل بـ 911 إذا ظهر ضيق تنفس أو فقدان وعي).",
+          en: "For back or neck pain in an SCI patient:\n• Inspect back/sacral skin immediately for redness or early pressure injury and gently offload pressure.\n• Avoid sudden twisting, pulling, or deep massage.\n• Contact your physician today if pain is new/severe or paired with new weakness, numbness, or fever (call 911 for breathing distress)."
+        },
+        {
+          id: "uti", priority: 8, level: "amber", showAdBtn: false,
+          re: /حراره|سخون|حمي|بول|عكر|قسطر|مثان|مسالك|التهاب|حرقه|fever|urine|cloudy|catheter|uti|bladder/,
+          badge_ar: "مراجعة طبية عاجلة — اشتباه التهاب مسالك (UTI)",
+          badge_en: "PROMPT CLINIC REVIEW — Suspected UTI",
+          ar: "الحرارة أو تغيّر البول قد يشير إلى التهاب مسالك بولية يحتاج علاجاً مبكراً:\n• تأكد أن أنبوب القسطرة غير ملتوي وكيس التصريف أسفل مستوى المثانة.\n• شجّع السوائل ضمن الحد المسموح طبياً، ولا تعطِ مضاداً حيوياً بدون وصفة.\n• راجع العيادة أو المركز الصحي اليوم لإجراء فحص وزراعة بول.",
+          en: "Fever or urine changes may signal a UTI needing early treatment:\n• Verify catheter tubing is kink-free and drainage bag is below bladder level.\n• Encourage permitted fluids; never start antibiotics without a prescription.\n• Contact your clinic today for urine testing."
+        },
+        {
+          id: "skin", priority: 7, level: "amber", showAdBtn: false,
+          re: /احمرار|قرح|تغيير الوضعي|تقليب|فرش|كعب|جلد|جرح|فقاع|تسلخ|redness|ulcer|pressure|turn|heel|skin|blister|wound/,
+          badge_ar: "إجراء وقائي فوري — حماية الجلد",
+          badge_en: "IMMEDIATE SKIN PROTECTION",
+          ar: "لحماية الجلد ومنع تطوّر قُرَح الضغط:\n• أزل الضغط فوراً عن المنطقة المتأثرة بتغيير الوضعية (لا تنم المريض عليها).\n• حافظ على الجلد نظيفاً وجافاً بدون فرك قاسٍ، وارفع الكعبين بوسادة تحت الساقين.\n• أبلغ الممرض خلال 24 ساعة إذا لم يختفِ الاحمرار أو ظهرت فقاعة/جرح.",
+          en: "To protect skin and prevent pressure injuries:\n• Offload pressure from the affected area immediately.\n• Keep skin clean/dry without harsh rubbing and float heels.\n• Notify your nurse within 24 hours if redness persists or skin breaks."
+        },
+        {
+          id: "face_color", priority: 7, level: "amber", showAdBtn: false,
+          re: /اصفر|صفار|شاحب|شحوب|وجهه|لون وجه|لون جلد|pale|yellow|jaundice/,
+          badge_ar: "تقييم تغيّر لون الوجه (الشحوب أو الاصفرار)",
+          badge_en: "FACIAL PALLOR / YELLOWING CHECK",
+          ar: "تغيّر لون الوجه يحتاج تمييزاً سريعاً:\n• قِس ضغط الدم ودرجة الحرارة فوراً وقارنهما بالمعتاد.\n• إذا كان شحوباً مع دوخة بعد الجلوس، أعد المريض للوضع المائل تدريجياً (احتمال هبوط ضغط أو فقر دم).\n• إذا كان اصفراراً واضحاً في بياض العين أو الجلد، تواصل مع الطبيب اليوم للفحوصات ومراجعة الأدوية.",
+          en: "Changes in facial color need structured checking:\n• Measure BP and temperature vs. baseline.\n• If pale and dizzy after sitting up, recline gradually (possible low BP or anemia).\n• If eyes or skin look clearly yellow, contact your physician today for evaluation."
+        },
+        {
+          id: "ortho", priority: 7, level: "teal", showAdBtn: false,
+          re: /دوخ|دوار|هبوط|اغماء|اغمي|دايخ|dizz|orthostatic|faint/,
+          badge_ar: "إرشاد الدوار وهبوط الضغط الانتصابي",
+          badge_en: "DIZZINESS & ORTHOSTATIC HYPOTENSION",
+          ar: "هبوط الضغط عند الجلوس شائع بعد إصابات الحبل الشوكي:\n• أعد المريض للوضع المائل تدريجياً حتى تزول الدوخة، وانتقل للجلوس على مراحل بطيئة.\n• حافظ على السوائل المسموحة، وإذا حدث إغماء فعلي أو لم يتحسن خلال دقائق اتصل بـ 911.",
+          en: "Orthostatic hypotension on sitting up is common after SCI:\n• Recline slowly until dizziness resolves and transition upright in gradual stages.\n• Maintain permitted fluids; call 911 if actual fainting occurs."
+        },
+        {
+          id: "spasm_pain", priority: 6, level: "amber", showAdBtn: false,
+          re: /تشنج|شد عضل|عضل|تنميل|خدر|حرقان|الم|وجع|يوجع|بوجع|spasm|spasticity|cramp|numb|burn|pain/,
+          badge_ar: "تقييم الألم أو التشنج العضلي",
+          badge_en: "PAIN / SPASTICITY ASSESSMENT",
+          ar: "ظهور ألم جديد أو زيادة مفاجئة في التشنج عند مريض الحبل الشوكي غالباً ما يشير لمحفّز داخلي:\n• افحص فوراً: القسطرة والمثانة، احمرار الجلد، الإمساك، ودرجة الحرارة.\n• لا تشدّ الطرف المتشنج بالقوة ولا تعطِ مسكنات إضافية بدون استشارة الطبيب.\n• دوّن مكان الألم وشدّته وتواصل مع الطبيب أو الممرض للتقييم.",
+          en: "New pain or sudden increased spasticity often signals an underlying trigger:\n• Check catheter/bladder, skin redness, constipation, and temperature immediately.\n• Never force a spastic limb or add unprescribed painkillers.\n• Log location/severity and contact your physician or nurse."
+        },
+        {
+          id: "bowel", priority: 6, level: "amber", showAdBtn: false,
+          re: /امساك|بطن|امعاء|ملين|براز|انتفاخ|bowel|constipat|laxative|enema|stool/,
+          badge_ar: "إرشاد سلامة الأمعاء",
+          badge_en: "BOWEL SAFETY GUIDANCE",
+          ar: "الإمساك الشديد أو انتفاخ البطن قد يحفّز ارتفاع الضغط المفاجئ (AD):\n• التزم ببرنامج الأمعاء والألياف والسوائل المسموحة طبياً.\n• لا تستخدم ملينات جديدة أو حقناً شرجية بدون استشارة الطبيب أو الممرض.",
+          en: "Severe constipation can trigger Autonomic Dysreflexia:\n• Follow the prescribed bowel program, fiber, and permitted fluids.\n• Do not use new laxatives or enemas without clinical advice."
+        },
+        {
+          id: "fatigue", priority: 5, level: "amber", showAdBtn: false,
+          re: /تعب|تعبان|خمول|ارهاق|مرهق|ضعف عام|هزلان|قشعرير|يرجف|fatigue|tired|weak|exhaust|chills/,
+          badge_ar: "متابعة التعب أو الإرهاق العام",
+          badge_en: "GENERAL FATIGUE / WEAKNESS CHECK",
+          ar: "عند شعور المريض بتعب أو إرهاق غير معتاد:\n• قِس درجة الحرارة وضغط الدم (التعب المفاجئ عند مرضى الحبل الشوكي يكون أحياناً أول علامة لالتهاب مسالك أو هبوط ضغط).\n• تحقّق من شرب السوائل المسموحة، جودة النوم، وسلامة القسطرة.\n• إذا استمر التعب أو رافقته حرارة أو قشعريرة تواصل مع العيادة اليوم.",
+          en: "For unusual fatigue or weakness:\n• Check temperature and BP (sudden fatigue can be an early sign of UTI or low BP).\n• Verify permitted hydration, rest, and catheter drainage.\n• Contact your clinic today if persistent or accompanied by fever/chills."
+        },
+        {
+          id: "nutrition", priority: 5, level: "teal", showAdBtn: false,
+          re: /غثيان|استفراغ|تقيو|اكل|تغذيه|بروتين|سوائل|ماء|عطش|شرب|nausea|vomit|eat|food|nutrition|fluid|water/,
+          badge_ar: "إرشاد التغذية والسوائل والغثيان",
+          badge_en: "NUTRITION, HYDRATION & NAUSEA",
+          ar: "التغذية الغنية بالبروتين والسوائل المسموحة ضرورية لالتئام الجلد ومنع التهابات المسالك:\n• عند الاستفراغ المتكرر، راقب علامات الجفاف وهبوط الضغط وتواصل مع الطبيب إذا تعذّر شرب السوائل.",
+          en: "Protein-rich nutrition and permitted fluids support skin healing and UTI prevention:\n• If vomiting persists, monitor for dehydration/low BP and contact your clinic."
+        },
+        {
+          id: "med", priority: 5, level: "teal", showAdBtn: false,
+          re: /دواء|جرع|مميع|كليكسان|حبوب|علاج|med|dose|enoxaparin|drug|prescription/,
+          badge_ar: "حدود السلامة الدوائية",
+          badge_en: "MEDICATION SAFETY BOUNDARY",
+          ar: "حسب قواعد السلامة في SpineSafe: لا يجوز تعديل أو إيقاف جرعات مضادات التخثر أو أدوية الضغط أو المضادات الحيوية إلا بأمر مباشر من الطبيب المعالج.",
+          en: "Per SpineSafe safety rules: never adjust or stop anticoagulants, BP medications, or prescriptions without direct physician approval."
+        },
+        {
+          id: "mental", priority: 4, level: "teal", showAdBtn: false,
+          re: /اكتئاب|حزن|قلق|نفسي|ارق|نوم|توتر|خوف|بكي|بكاء|depress|anxious|sad|sleep|insomnia|stress|mental/,
+          badge_ar: "الدعم النفسي للمريض والأهل",
+          badge_en: "PSYCHOSOCIAL & CAREGIVER SUPPORT",
+          ar: "الضغط النفسي واضطراب النوم شائعان بعد إصابة الحبل الشوكي:\n• حافظ على روتين يومي مطمئن ووزّع ساعات الرعاية بين أفراد العائلة لمنع الإرهاق.\n• تواصل مع فريق التأهيل لطلب دعم نفسي متخصص عند استمرار القلق أو الأرق.",
+          en: "Emotional stress and sleep disruption are common after SCI:\n• Keep a steady routine and rotate caregiving shifts among family members.\n• Reach out to your rehabilitation team for psychosocial support if needed."
+        }
+      ];
+
+      let matched = RULES.filter(r => r.re.test(q));
+
+      // Avoid firing generic pain if a specific body-part pain (back_pain or chest) already matched
+      if (matched.some(r => r.id === "back_pain" || r.id === "chest")) {
+        matched = matched.filter(r => r.id !== "spasm_pain");
+      }
+
+      if (matched.length === 1) {
+        const m = matched[0];
+        return {
+          level: m.level,
+          badge: ar ? m.badge_ar : m.badge_en,
+          text: ar ? m.ar : m.en,
+          showAdBtn: m.showAdBtn
+        };
+      }
+
+      if (matched.length > 1) {
+        matched.sort((a, b) => b.priority - a.priority);
+        const top = matched.slice(0, 2);
+        const highestLevel = top.reduce((acc, m) => (rank[m.level] > rank[acc] ? m.level : acc), "teal");
+        const combinedBadge = top.map(m => ar ? m.badge_ar : m.badge_en).join(" + ");
+        const combinedText = top.map(m => (ar ? `【${m.badge_ar}】\n${m.ar}` : `[${m.badge_en}]\n${m.en}`)).join("\n\n");
+        return {
+          level: highestLevel,
+          badge: combinedBadge,
+          text: combinedText,
+          showAdBtn: top.some(m => m.showAdBtn)
+        };
+      }
+
+      return {
+        level: "teal",
+        badge: ar ? "فحص الأمان السريري لأي عَرَض جديد" : "SAFE CLINICAL TRIAGE CHECK",
+        text: ar
+          ? "يعمل المرشد محلياً وفق بروتوكولات تمريضية موثّقة فقط لتجنّب التخمين الطبي. لأي عَرَض غير مدرج، اتبع خطوات الفحص الآمن الـ 3:\n• تحقّق فوراً من الوعي والتنفس ولون الشفاه.\n• قِس ضغط الدم والحرارة وقارنهما بالمعتاد، وافحص القسطرة والجلد.\n• إذا كان العَرَض مفاجئاً أو شديداً اتصل بـ 911، وإلا دوّنه في «المتابعة والتقرير» وتواصل مع الممرض أو الطبيب."
+          : "This guide runs locally on verified nursing protocols only to avoid medical guesswork. For any unlisted symptom, follow this 3-step safety check:\n• Check consciousness, breathing, and lip color.\n• Measure BP and temperature vs. baseline, and inspect catheter & skin.\n• Call 911 for sudden/severe changes; otherwise log in 'Checklist & Report' and contact your nurse or physician.",
+        showAdBtn: false
+      };
+    }
+
+    // =========================================================================
+    // AUDIO & UTILITIES
+    // =========================================================================
+    function playChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        [523.25, 659.25, 783.99].forEach((freq, i) =>{
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.16, ctx.currentTime + i * 0.16 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.16 + 0.45);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.16);
+          osc.stop(ctx.currentTime + i * 0.16 + 0.5);
+        });
+      } catch (e) {}
+    }
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) {
+        showToast(state.lang === "ar" ? "القراءة الصوتية غير مدعومة هنا" : "Speech not supported");
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = state.lang === "ar" ? "ar-SA" : "en-US";
+        u.rate = 0.96;
+        window.speechSynthesis.speak(u);
+        showToast(state.lang === "ar" ? " جاري القراءة الصوتية..." : " Reading aloud...");
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() =>el.classList.remove("show"), 2600);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() =>showToast(state.lang === "ar" ? "تم النسخ ✓" : "Copied ✓")).catch(() =>fallbackCopy(text));
+      } else { fallbackCopy(text); }
+    }
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      showToast(state.lang === "ar" ? "تم النسخ ✓" : "Copied ✓");
+    }
+
+    // =========================================================================
+    // TIMER ENGINE
+    // =========================================================================
+    let timerInterval = null;
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      return `${String(Math.floor(s/3600)).padStart(2,"0")}:${String(Math.floor((s%3600)/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
+    }
+
+    function updateTimerUI() {
+      const t = UI_TEXT[state.lang];
+      const str = formatTime(state.secondsLeft);
+      document.getElementById("heroTimerClock").textContent = str;
+      document.getElementById("mainTimerClock").textContent = str;
+      const st = state.secondsLeft === 0 ? t.timerDone : (state.timerRunning ? t.timerRunning : t.timerReady);
+      document.getElementById("heroTimerState").textContent = st;
+      document.getElementById("mainTimerState").textContent = st;
+      document.getElementById("startPauseBtn").textContent = state.timerRunning ? t.btnPauseTimer : t.btnStartTimer;
+      document.getElementById("heroNextPos").textContent = t.positions[state.posIndex];
+      document.getElementById("heroTurnsToday").textContent = String(state.turns.length);
+    }
+
+    function toggleTimer() {
+      if (state.timerRunning) {
+        clearInterval(timerInterval); timerInterval = null; state.timerRunning = false;
+      } else {
+        if (state.secondsLeft <= 0) state.secondsLeft = DEFAULT_SECONDS;
+        state.timerRunning = true;
+        clearInterval(timerInterval);
+        timerInterval = setInterval(() =>{
+          state.secondsLeft = Math.max(0, state.secondsLeft - 1);
+          updateTimerUI();
+          if (state.secondsLeft === 0) {
+            clearInterval(timerInterval); timerInterval = null; state.timerRunning = false;
+            playChime();
+            showToast(UI_TEXT[state.lang].timerDone);
+            updateTimerUI();
+          }
+        }, 1000);
+      }
+      updateTimerUI();
+    }
+
+    function logTurn() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString(state.lang === "ar" ? "ar-JO" : "en-US", { hour: "2-digit", minute: "2-digit" });
+      state.turns.unshift({ posIndex: state.posIndex, time: timeStr });
+      state.posIndex = (state.posIndex + 1) % 3;
+      state.secondsLeft = DEFAULT_SECONDS;
+      saveState();
+      renderTimerExtras();
+      updateTimerUI();
+      showToast(state.lang === "ar" ? "✓ تم توثيق تغيير الوضعية وإعادة ضبط الساعتين" : "✓ Turn logged and timer reset");
+    }
+
+    // =========================================================================
+    // RENDERERS
+    // =========================================================================
+    function applyPreferences() {
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.documentElement.style.setProperty("--font-scale", state.fontLarge ? "1.14" : "1");
+      document.getElementById("langBtn").textContent = state.lang === "ar" ? "EN" : "عربي";
+      document.getElementById("themeBtn").innerHTML = state.theme === "light"
+        ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+        : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+      document.getElementById("fontBtn").textContent = state.fontLarge ? "A-" : "A+";
+      document.getElementById("chatInput").placeholder = UI_TEXT[state.lang].chatPlaceholder;
+      document.getElementById("smsNameInput").placeholder = state.lang === "ar" ? "مثلاً: أحمد / الوالدة" : "e.g., Ahmad / Mom";
+    }
+
+    function renderStaticI18n() {
+      const t = UI_TEXT[state.lang];
+      document.querySelectorAll("[data-i18n]").forEach(el =>{
+        const k = el.getAttribute("data-i18n");
+        if (t[k]) el.textContent = t[k];
+      });
+    }
+
+    function renderPillarDeck() {
+      const t = UI_TEXT[state.lang];
+      const nav = document.getElementById("pillarDeckNav");
+      nav.innerHTML = PILLARS.map(p =>{
+        const d = p[state.lang];
+        const active = state.selectedPillar === p.id;
+        return `<button class="deck-tab ${active ? "active" : ""} ${p.urgent ? "urgent-tab" : ""}" data-pid="${p.id}">
+          <span class="deck-icon">${p.icon}</span>
+          <span>${d.short}</span>
+        </button>`;
+      }).join("");
+      nav.querySelectorAll("[data-pid]").forEach(b =>{
+        b.addEventListener("click", () =>{
+          state.selectedPillar = b.getAttribute("data-pid");
+          saveState();
+          renderPillarDeck();
+        });
+      });
+
+      const idx = Math.max(0, PILLARS.findIndex(x =>x.id === state.selectedPillar));
+      const p = PILLARS[idx];
+      const d = p[state.lang];
+      const card = document.getElementById("pillarFocusCard");
+      card.innerHTML = `
+        <div class="focus-top">
+          <h3 style="font-size:1.15rem; font-weight:700;">${p.icon} ${d.title}</h3>
+          <span class="focus-badge ${p.urgent ? "urgent" : ""}">${d.badge}</span>
+        </div>
+        <div class="roles-split">
+          <div class="role-box"><strong>${t.caregiverLbl}</strong>${d.caregiver}</div>
+          <div class="role-box"><strong>${t.patientLbl}</strong>${d.patient}</div>
+        </div>
+        <div class="redflag-box">${t.redFlagLbl} ${d.red}</div>
+        <div class="focus-footer">
+          <button class="btn-secondary" id="focusSpeakBtn">${t.listenBtn}</button>
+          <div style="display:flex; gap:8px;">
+            <button class="icon-btn" id="focusPrevBtn">${t.prevBtn}</button>
+            <button class="icon-btn" id="focusNextBtn">${t.nextBtn}</button>
+          </div>
+        </div>
+      `;
+      document.getElementById("focusSpeakBtn").addEventListener("click", () =>speakText(`${d.title}. ${d.caregiver} ${d.red}`));
+      document.getElementById("focusPrevBtn").addEventListener("click", () =>{
+        state.selectedPillar = PILLARS[(idx - 1 + PILLARS.length) % PILLARS.length].id;
+        saveState(); renderPillarDeck();
+      });
+      document.getElementById("focusNextBtn").addEventListener("click", () =>{
+        state.selectedPillar = PILLARS[(idx + 1) % PILLARS.length].id;
+        saveState(); renderPillarDeck();
+      });
+    }
+
+    function renderLevels() {
+      const pills = document.getElementById("levelPills");
+      pills.innerHTML = LEVELS.map(lv =>{
+        const d = lv[state.lang];
+        return `<button class="level-btn ${state.selectedLevel === lv.id ? "active" : ""}" data-lv="${lv.id}">
+          <strong>${d.name}</strong><span>${d.code}</span>
+        </button>`;
+      }).join("");
+      const LEVEL_ZONES = {
+        c1_c4: ["occiput", "scapula", "sacrum", "heels"],
+        c5_c8: ["scapula", "sacrum", "heels"],
+        t1_t6: ["scapula", "sacrum", "ischium", "heels"],
+        t7_t12: ["sacrum", "ischium", "heels"],
+        l1_s5: ["ischium", "heels"]
+      };
+      pills.querySelectorAll("[data-lv]").forEach(b =>{
+        b.addEventListener("click", () =>{
+          state.selectedLevel = b.getAttribute("data-lv");
+          const lz = LEVEL_ZONES[state.selectedLevel] || ["sacrum"];
+          state.selectedZone = lz[0];
+          saveState(); renderLevels(); renderZoneInfo();
+        });
+      });
+      const cur = LEVELS.find(l =>l.id === state.selectedLevel) || LEVELS[1];
+      const cd = cur[state.lang];
+      document.getElementById("levelDetailBox").innerHTML = `
+        <strong style="font-size:0.98rem;">${cd.name} (${cd.code})</strong>
+        <p style="font-size:0.87rem; color:var(--text-muted); margin-top:5px;">${cd.desc}</p>
+        <div class="alert-banner ${cur.highRisk ? "" : "ok-tone"}"><span>${cur.highRisk ? "" : "✓"}</span><span>${cd.alert}</span></div>
+      `;
+      const activeZones = LEVEL_ZONES[state.selectedLevel] || ["sacrum", "heels"];
+      document.querySelectorAll(".zone-dot").forEach(dot =>{
+        const zId = dot.getAttribute("data-zone");
+        const isHi = activeZones.includes(zId);
+        dot.classList.toggle("zone-hi", isHi);
+        dot.classList.toggle("zone-dim", !isHi);
+        dot.classList.toggle("zone-selected", zId === state.selectedZone);
+      });
+    }
+
+    function renderZoneInfo() {
+      const z = (ZONES[state.selectedZone] || ZONES.sacrum)[state.lang];
+      document.getElementById("zoneInfoBox").innerHTML = `<strong style="display:block; margin-bottom:3px; color:var(--accent);">${z.title}</strong><span style="color:var(--text-muted);">${z.text}</span>`;
+      document.querySelectorAll(".zone-dot").forEach(dot =>{
+        dot.classList.toggle("zone-selected", dot.getAttribute("data-zone") === state.selectedZone);
+      });
+    }
+
+    // Chat & Live SMS
+    function renderChat() {
+      const chipsEl = document.getElementById("chatQuickChips");
+      chipsEl.innerHTML = QUICK_CHIPS.map((c, i) =>
+        `<button type="button" class="q-chip" data-qchip="${i}">${state.lang === "ar" ? c.lbl_ar : c.lbl_en}</button>`
+      ).join("");
+      chipsEl.querySelectorAll("[data-qchip]").forEach(b =>{
+        b.addEventListener("click", () =>{
+          const c = QUICK_CHIPS[Number(b.getAttribute("data-qchip"))];
+          handleUserChat(state.lang === "ar" ? c.q_ar : c.q_en);
+        });
+      });
+
+      if (!state.chatHistory.length) {
+        const welcome = state.lang === "ar"
+          ? "مرحباً بكم في المرشد السريري لمنصة SpineSafe. يمكنكم كتابة أي عَرَض سريري ظهر على المريض (مثل: صداع نابض، تورم ساق واحدة، احمرار جلدي، حمى، أو ضيق تنفس) أو اختيار أحد الأعراض السريعة أعلاه للحصول على الإرشاد التمريضي الآمن فوراً."
+          : "Welcome! I am the SpineSafe Clinical Assistant. Type any symptom observed at home (e.g., headache, swollen leg, redness, fever, mucus) or tap a quick button above for immediate safe steps.";
+        state.chatHistory.push({ role: "bot", level: "teal", badge: state.lang === "ar" ? " جاهز للمساعدة" : " Ready to Help", text: welcome, time: "" });
+      }
+
+      const box = document.getElementById("chatMessages");
+      box.innerHTML = state.chatHistory.map((m, i) =>{
+        if (m.role === "user") {
+          return `<div class="msg-row user"><div class="msg-bubble">${escapeHtml(m.text)}</div><div class="msg-meta">${m.time}</div></div>`;
+        }
+        return `<div class="msg-row bot">
+          <div class="msg-bubble">
+            ${m.badge ? `<span class="triage-tag ${m.level || "teal"}">${m.badge}</span>` : ""}
+            <div style="white-space:pre-line;">${escapeHtml(m.text)}</div>
+            <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
+              <button type="button" class="icon-btn" style="height:30px; font-size:0.74rem;" data-speak-msg="${i}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
+              ${m.showAdBtn ? `<button type="button" class="ad-top-btn" style="height:30px; font-size:0.74rem;" data-chat-ad="1">${UI_TEXT[state.lang].adBtn} (911)</button>` : ""}
+            </div>
+          </div>
+          <div class="msg-meta">${m.time}</div>
+        </div>`;
+      }).join("");
+
+      box.querySelectorAll("[data-speak-msg]").forEach(b =>{
+        b.addEventListener("click", () =>{
+          const m = state.chatHistory[Number(b.getAttribute("data-speak-msg"))];
+          if (m) speakText(m.text);
+        });
+      });
+      box.querySelectorAll("[data-chat-ad]").forEach(b =>b.addEventListener("click", openAdModal));
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    }
+
+    const AI_KEY_STORAGE = "spinesafe_gemini_api_key";
+
+    function buildClinicalSystemPrompt() {
+      const lv = (LEVELS.find(l => l.id === state.selectedLevel) || LEVELS[1])[state.lang];
+      const bp = (state.baseBp || "").trim() || (state.lang === "ar" ? "غير مسجل" : "Not logged");
+      return `You are SpineSafe Clinical Nursing Assistant — a calm, highly accurate, compassionate spinal cord injury (SCI) home-care nursing guide grounded in Moreno-González & Ibarra (2024, PMC11840280) and WHO (2024).
+Patient context: Injury level = ${lv.code} (${lv.name}), usual baseline BP = ${bp}.
+Rules:
+1. Reply in the EXACT language and natural tone of the user (clear, dignified medical Arabic if user writes Arabic, including understanding Jordanian/Levantine dialect; clear English if user writes English).
+2. Answer ANY health, home-care, symptom, caregiving, nutrition, psychological, or daily-living question directly, practically, and concisely (3–5 crisp bullet points, no markdown asterisks ** or # headers, plain clean text with • bullets).
+3. Clinical red flags (always prioritize):
+   - Suspected Autonomic Dysreflexia (headache, sweating, flushing, high BP, especially at/above T6): sit upright 90°, loosen tight clothes, check catheter for kinks/obstruction, recheck BP every 2–5 min, call 911 (Jordan Civil Defense) if not resolving.
+   - Suspected DVT (unilateral swollen/warm leg): NEVER massage the leg (risk of PE), seek urgent ER/physician evaluation.
+   - Respiratory distress / SpO2 < 92% / chest pain / cyanosis: call 911 immediately.
+   - Fever / cloudy urine / chills: suspect UTI/urosepsis, check catheter, seek prompt clinic urine culture.
+   - Never prescribe or alter medication doses (anticoagulants, antibiotics, BP drugs); always remind that this complements—never replaces—their physician and nurse.`;
+    }
+
+    async function callLiveGeminiAI(cleanText) {
+      const lv = (LEVELS.find(l => l.id === state.selectedLevel) || LEVELS[1])[state.lang];
+      const historyPayload = state.chatHistory
+        .filter(m => !m.pending)
+        .slice(-6)
+        .map(m => ({ role: m.role === "user" ? "user" : "model", text: m.text }));
+
+      // 1) Try Netlify Serverless Function first (works automatically on Netlify for all visitors)
+      try {
+        const resp = await fetch("/.netlify/functions/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: cleanText,
+            lang: state.lang,
+            injuryLevel: `${lv.code} (${lv.name})`,
+            baselineBp: (state.baseBp || "").trim(),
+            history: historyPayload
+          })
+        });
+        if (resp.ok) {
+          const data = await resp.json();
+          if (data && data.reply) return data.reply;
+        }
+      } catch (e) {}
+
+      // 2) Fallback to user's saved Gemini API key (for GitHub Pages / local preview)
+      const savedKey = (localStorage.getItem(AI_KEY_STORAGE) || "").trim();
+      if (savedKey) {
+        try {
+          const contents = historyPayload.map(h => ({
+            role: h.role,
+            parts: [{ text: h.text }]
+          }));
+          const resp = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(savedKey)}`,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                system_instruction: { parts: [{ text: buildClinicalSystemPrompt() }] },
+                contents,
+                generationConfig: { temperature: 0.35, maxOutputTokens: 520 }
+              })
+            }
+          );
+          if (resp.ok) {
+            const data = await resp.json();
+            const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (reply) return reply.replace(/\*\*/g, "").trim();
+          }
+        } catch (e) {}
+      }
+      return null;
+    }
+
+    async function handleUserChat(text) {
+      const clean = text.trim();
+      if (!clean) return;
+      const nowStr = new Date().toLocaleTimeString(state.lang === "ar" ? "ar-JO" : "en-US", { hour: "2-digit", minute: "2-digit" });
+      state.chatHistory.push({ role: "user", text: clean, time: nowStr });
+      const pendingMsg = {
+        role: "bot",
+        pending: true,
+        level: "teal",
+        badge: state.lang === "ar" ? "جاري التحليل السريري..." : "Analyzing clinically...",
+        text: state.lang === "ar" ? "لحظة واحدة، يتم تحليل السؤال وفق إرشادات SpineSafe..." : "One moment, analyzing according to SpineSafe clinical guidelines...",
+        showAdBtn: false,
+        time: nowStr
+      };
+      state.chatHistory.push(pendingMsg);
+      renderChat();
+
+      const aiReply = await callLiveGeminiAI(clean);
+      const idx = state.chatHistory.indexOf(pendingMsg);
+      if (idx !== -1) state.chatHistory.splice(idx, 1);
+
+      if (aiReply) {
+        const combinedCheck = normalizeArabic(clean + " " + aiReply);
+        const isEmergency = /911|طوارئ|ارتفاع الضغط|صداع|تعرق|ازرقاق|انصمام|جلط|ضيق نفس|ضيق تنفس|emergency|dysreflexia/.test(combinedCheck);
+        const isAmber = /طبيب|عياده|مراجع|التهاب|حراره|قسطر|احمرار|الم|وجع|clinic|physician|fever|infection/.test(combinedCheck);
+        state.chatHistory.push({
+          role: "bot",
+          level: isEmergency ? "red" : (isAmber ? "amber" : "teal"),
+          badge: state.lang === "ar"
+            ? (isEmergency ? "تنبيه عاجل — المرشد السريري (Gemini AI)" : "إرشاد تمريضي مخصص (Gemini AI)")
+            : (isEmergency ? "URGENT GUIDANCE — Clinical AI" : "Tailored Nursing Guidance (Gemini AI)"),
+          text: aiReply,
+          showAdBtn: isEmergency,
+          time: nowStr
+        });
+      } else {
+        const res = analyzeClinicalQuery(clean);
+        state.chatHistory.push({ role: "bot", level: res.level, badge: res.badge, text: res.text, showAdBtn: res.showAdBtn, time: nowStr });
+      }
+      renderChat();
+    }
+
+    function getCurrentSmsMessage() {
+      const name = (state.smsName || "").trim();
+      const greetAr = name ? `مرحباً ${name}، ` : "";
+      const greetEn = name ? `Hi ${name}, ` : "";
+      const nextPos = UI_TEXT[state.lang].positions[state.posIndex];
+      const map = {
+        turn: {
+          ar: `${greetAr}تذكير SpineSafe: حان موعد تغيير وضعية المريض كل ساعتين (الوضعية المقترحة: ${nextPos}) مع فحص المناطق العظمية (العُصعُص والكعبان).`,
+          en: `${greetEn}SpineSafe Reminder: Time for the 2-hour repositioning turn (Suggested: ${nextPos}) and quick sacral/heel skin check.`
+        },
+        cath: {
+          ar: `${greetAr}تذكير SpineSafe: يرجى التحقق من سلامة مسار القسطرة البولية وعدم التوائها، وإبقاء كيس التصريف دون مستوى المثانة مع مراقبة صفاء البول.`,
+          en: `${greetEn}SpineSafe Reminder: Please confirm catheter tubing is kink-free, drainage bag is below bladder level, and urine is clear.`
+        },
+        med: {
+          ar: `${greetAr}تذكير SpineSafe: حان موعد جرعة مضاد التخثر الموصوفة، مع فحص الساقين يومياً لأي تورم أو دفء (يُمنع التدليك منعاً باتاً).`,
+          en: `${greetEn}SpineSafe Reminder: Time for prescribed anticoagulant dose and leg check for swelling (never massage).`
+        },
+        emerg: {
+          ar: `${greetAr}تنبيه عاجل من SpineSafe: ظهرت علامات خطر لدى المريض (صداع شديد/تعرق أو ضيق نفس). يرجى الحضور فوراً أو الاتصال بـ 911.`,
+          en: `${greetEn}URGENT SpineSafe Alert: Warning signs observed (severe headache/sweating or breathing difficulty). Please assist immediately or call 911.`
+        }
+      };
+      return (map[state.smsType] || map.turn)[state.lang];
+    }
+
+    function renderSmsPanel() {
+      document.getElementById("smsNameInput").value = state.smsName || "";
+      document.getElementById("smsPhoneInput").value = state.smsPhone || "";
+      const row = document.getElementById("smsTypeRow");
+      row.innerHTML = SMS_TYPES.map(st =>
+        `<button type="button" class="sms-type-btn ${state.smsType === st.id ? "active" : ""}" data-smst="${st.id}">${st[state.lang]}</button>`
+      ).join("");
+      row.querySelectorAll("[data-smst]").forEach(b =>{
+        b.addEventListener("click", () =>{
+          state.smsType = b.getAttribute("data-smst");
+          saveState(); renderSmsPanel();
+        });
+      });
+
+      const msg = getCurrentSmsMessage();
+      const phone = (state.smsPhone || "").replace(/[^0-9+]/g, "");
+      document.getElementById("phoneRecipient").textContent = state.smsName ? `${state.smsName} ${phone ? `(${phone})` : ""}` : (phone || "SpineSafe Family SMS");
+      document.getElementById("phoneTime").textContent = new Date().toLocaleTimeString(state.lang === "ar" ? "ar-JO" : "en-US", { hour: "2-digit", minute: "2-digit" });
+      document.getElementById("phoneSmsPreview").textContent = msg;
+      document.getElementById("sendSmsLink").href = `sms:${phone}?body=${encodeURIComponent(msg)}`;
+    }
+
+    function renderTimerExtras() {
+      const t = UI_TEXT[state.lang];
+      const stepper = document.getElementById("posStepper");
+      stepper.innerHTML = t.positions.map((name, idx) =>
+        `<button class="pos-step ${state.posIndex === idx ? "active" : ""}" data-pos="${idx}">${name}</button>`
+      ).join("");
+      stepper.querySelectorAll("[data-pos]").forEach(b =>{
+        b.addEventListener("click", () =>{
+          state.posIndex = Number(b.getAttribute("data-pos"));
+          saveState(); renderTimerExtras(); updateTimerUI(); renderSmsPanel();
+        });
+      });
+      const ul = document.getElementById("turnLogList");
+      ul.innerHTML = !state.turns.length
+        ? `<li class="log-item" style="color:var(--text-muted);">${t.emptyLog}</li>`
+        : state.turns.map(e =>`<li class="log-item"><strong>✓ ${t.positions[e.posIndex] || t.positions[0]}</strong><span class="tabular" style="color:var(--text-muted);">${e.time}</span></li>`).join("");
+    }
+
+    function renderChecklist() {
+      const done = state.checklist.filter(Boolean).length;
+      document.getElementById("checkCountText").textContent = `${done} / 6`;
+      document.getElementById("heroChecklistScore").textContent = `${done} / 6`;
+      document.getElementById("checkProgressBar").style.width = `${Math.round((done / 6) * 100)}%`;
+      const container = document.getElementById("checklistContainer");
+      container.innerHTML = CHECKLIST_ITEMS.map((item, i) =>{
+        const ok = !!state.checklist[i];
+        return `<div class="check-item ${ok ? "done" : ""}" data-chk="${i}" role="checkbox" aria-checked="${ok}" tabindex="0">
+          <div class="check-box">${ok ? "✓" : ""}</div>
+          <div style="font-size:0.87rem; font-weight:500;">${item[state.lang]}</div>
+        </div>`;
+      }).join("");
+      container.querySelectorAll("[data-chk]").forEach(el =>{
+        const fn = () =>{
+          const i = Number(el.getAttribute("data-chk"));
+          state.checklist[i] = !state.checklist[i];
+          saveState(); renderChecklist();
+        };
+        el.addEventListener("click", fn);
+        el.addEventListener("keydown", e =>{ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } });
+      });
+      document.getElementById("handoffInput").value = state.handoffNote || "";
+    }
+
+    function renderAdSteps() {
+      const box = document.getElementById("adStepsContainer");
+      box.innerHTML = AD_STEPS.map((st, i) =>{
+        const ok = !!state.adDone[i];
+        return `<div class="ad-step ${ok ? "done" : ""}" data-ad-step="${i}">
+          <div class="ad-num">${ok ? "✓" : i + 1}</div><div>${st[state.lang]}</div>
+        </div>`;
+      }).join("");
+      box.querySelectorAll("[data-ad-step]").forEach(el =>{
+        el.addEventListener("click", () =>{
+          const i = Number(el.getAttribute("data-ad-step"));
+          state.adDone[i] = !state.adDone[i]; renderAdSteps();
+        });
+      });
+      renderSbarCard();
+    }
+
+    function getSbarText() {
+      const lv = (LEVELS.find(x => x.id === state.selectedLevel) || LEVELS[1])[state.lang];
+      const bp = (state.baseBp || "").trim() || (state.lang === "ar" ? "غير مسجّل (عادةً أقل من 110/70)" : "Not logged (typically <110/70)");
+      const doneCount = state.adDone.filter(Boolean).length;
+      if (state.lang === "ar") {
+        return `S (الحالة): اشتباه بارتفاع ضغط الدم اللاإرادي المفاجئ (AD) لدى مريض إصابة حبل شوكي في المنزل.
+B (الخلفية): مستوى الإصابة ${lv.code}، الضغط الطبيعي المعتاد: ${bp}.
+A (الإجراءات المنفّذة): تم إتمام ${doneCount} من 6 خطوات (إجلاس المريض بزاوية 90°، تخفيف الملابس، فحص القسطرة).
+R (الطلب): نحتاج تقييماً إسعافياً فورياً (911) ومتابعة ضغط الدم.`;
+      }
+      return `S (Situation): Suspected Autonomic Dysreflexia (AD) emergency in a home SCI patient.
+B (Background): Injury level ${lv.code}; usual baseline BP: ${bp}.
+A (Assessment): Completed ${doneCount}/6 immediate steps (upright 90°, loosened clothing, checked catheter).
+R (Recommendation): Requesting immediate EMS/911 evaluation and BP management.`;
+    }
+
+    function renderSbarCard() {
+      const tEl = document.getElementById("sbarBoxTitle");
+      const bEl = document.getElementById("copySbarBtn");
+      const txtEl = document.getElementById("adSbarText");
+      if (!txtEl) return;
+      tEl.textContent = state.lang === "ar" ? "نص التبليغ السريع للطوارئ (نظام SBAR)" : "Emergency SBAR Handoff Script (911)";
+      bEl.textContent = state.lang === "ar" ? "نسخ SBAR" : "Copy SBAR";
+      txtEl.textContent = getSbarText();
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll(".view-section").forEach(s =>s.classList.remove("active"));
+      const target = document.getElementById(`view-${tabName}`);
+      if (target) target.classList.add("active");
+      document.querySelectorAll("[data-tab]").forEach(btn =>btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openAdModal() { renderAdSteps(); document.getElementById("adModal").classList.add("open"); }
+    function closeAdModal() { document.getElementById("adModal").classList.remove("open"); }
+
+    function renderAll() {
+      applyPreferences();
+      renderStaticI18n();
+      renderPillarDeck();
+      renderLevels();
+      renderZoneInfo();
+      renderChat();
+      renderSmsPanel();
+      renderTimerExtras();
+      updateTimerUI();
+      renderChecklist();
+      renderAdSteps();
+    }
+
+    // Events
+    document.querySelectorAll("[data-tab]").forEach(b =>b.addEventListener("click", () =>switchTab(b.getAttribute("data-tab"))));
+    document.getElementById("brandHomeLink").addEventListener("click", e =>{ e.preventDefault(); switchTab("home"); });
+    document.getElementById("heroGoAssistant").addEventListener("click", () =>switchTab("assistant"));
+    document.getElementById("heroGoTimer").addEventListener("click", () =>switchTab("timer"));
+    document.getElementById("heroOpenAd").addEventListener("click", openAdModal);
+    document.getElementById("openAdBtn").addEventListener("click", openAdModal);
+    document.getElementById("mobileAdBtn").addEventListener("click", openAdModal);
+    document.getElementById("closeAdBtn").addEventListener("click", closeAdModal);
+    document.getElementById("adModal").addEventListener("click", e =>{ if (e.target.id === "adModal") closeAdModal(); });
+    document.getElementById("speakAdBtn").addEventListener("click", () =>speakText(AD_STEPS.map((s, i) =>`${i + 1}. ${s[state.lang]}`).join(" ")));
+    document.getElementById("copySbarBtn").addEventListener("click", () =>copyText(getSbarText()));
+
+    document.getElementById("langBtn").addEventListener("click", () =>{ state.lang = state.lang === "ar" ? "en" : "ar"; state.chatHistory = []; saveState(); renderAll(); });
+    document.getElementById("themeBtn").addEventListener("click", () =>{ state.theme = state.theme === "light" ? "dark" : "light"; saveState(); applyPreferences(); });
+    document.getElementById("fontBtn").addEventListener("click", () =>{ state.fontLarge = !state.fontLarge; saveState(); applyPreferences(); showToast(state.lang === "ar" ? (state.fontLarge ? "تم تكبير الخط" : "حجم الخط الطبيعي") : (state.fontLarge ? "Large text on" : "Normal text")); });
+
+    document.querySelectorAll(".zone-dot").forEach(dot =>dot.addEventListener("click", () =>{ state.selectedZone = dot.getAttribute("data-zone"); renderZoneInfo(); }));
+
+    document.getElementById("chatForm").addEventListener("submit", e =>{
+      e.preventDefault();
+      const inp = document.getElementById("chatInput");
+      handleUserChat(inp.value);
+      inp.value = "";
+    });
+    document.getElementById("clearChatBtn").addEventListener("click", () =>{ state.chatHistory = []; renderChat(); });
+    document.getElementById("aiKeyBtn").addEventListener("click", () => {
+      const cur = localStorage.getItem(AI_KEY_STORAGE) || "";
+      const msg = state.lang === "ar"
+        ? "أدخل مفتاح Google Gemini API المجاني (من aistudio.google.com) لتفعيل الذكاء الاصطناعي الكامل على هذا الجهاز، أو اتركه فارغاً لإزالته:"
+        : "Enter your free Google Gemini API key (from aistudio.google.com) to enable live AI on this device, or leave empty to clear:";
+      const val = window.prompt(msg, cur);
+      if (val === null) return;
+      if (val.trim()) {
+        localStorage.setItem(AI_KEY_STORAGE, val.trim());
+        showToast(state.lang === "ar" ? "تم تفعيل Gemini AI بنجاح!" : "Gemini AI enabled!");
+      } else {
+        localStorage.removeItem(AI_KEY_STORAGE);
+        showToast(state.lang === "ar" ? "تم إزالة المفتاح والعودة للوضع المحلي" : "Key removed — using local mode");
+      }
+    });
+
+    document.getElementById("smsNameInput").addEventListener("input", e =>{ state.smsName = e.target.value; saveState(); renderSmsPanel(); });
+    document.getElementById("smsPhoneInput").addEventListener("input", e =>{ state.smsPhone = e.target.value; saveState(); renderSmsPanel(); });
+    document.getElementById("copySmsBtn").addEventListener("click", () =>copyText(getCurrentSmsMessage()));
+    document.getElementById("sendSmsWaBtn").addEventListener("click", () =>{
+      const phone = (state.smsPhone || "").replace(/[^0-9]/g, "");
+      const url = phone ? `https://wa.me/${phone}?text=${encodeURIComponent(getCurrentSmsMessage())}` : `https://wa.me/?text=${encodeURIComponent(getCurrentSmsMessage())}`;
+      window.open(url, "_blank", "noopener");
+    });
+
+    document.getElementById("startPauseBtn").addEventListener("click", toggleTimer);
+    document.getElementById("logTurnBtn").addEventListener("click", logTurn);
+    document.getElementById("resetTimerBtn").addEventListener("click", () =>{ clearInterval(timerInterval); timerInterval = null; state.timerRunning = false; state.secondsLeft = DEFAULT_SECONDS; updateTimerUI(); showToast(state.lang === "ar" ? "تمت إعادة الضبط لساعتين" : "Reset to 2h"); });
+    document.getElementById("demoBeepBtn").addEventListener("click", () =>{ clearInterval(timerInterval); timerInterval = null; state.timerRunning = false; state.secondsLeft = 5; updateTimerUI(); toggleTimer(); showToast(state.lang === "ar" ? "سيصدر التنبيه الصوتي بعد 5 ثوانٍ..." : "Chime in 5 seconds..."); });
+    document.getElementById("clearLogsBtn").addEventListener("click", () =>{ state.turns = []; saveState(); renderTimerExtras(); updateTimerUI(); });
+
+    document.getElementById("resetChecklistBtn").addEventListener("click", () =>{ state.checklist = [false, false, false, false, false, false]; saveState(); renderChecklist(); showToast(state.lang === "ar" ? "تم تصفير القائمة" : "Checklist reset"); });
+    document.getElementById("saveHandoffBtn").addEventListener("click", () =>{ state.handoffNote = document.getElementById("handoffInput").value.trim(); saveState(); showToast(state.lang === "ar" ? "تم حفظ الملاحظة ✓" : "Saved ✓"); });
+    function formatClinicReportMsg() {
+      state.handoffNote = document.getElementById("handoffInput").value.trim();
+      state.baseBp = (document.getElementById("baseBpInput").value || "").trim();
+      state.baseClinic = (document.getElementById("baseClinicInput").value || "").trim();
+      state.basePhone = (document.getElementById("basePhoneInput").value || "").trim();
+      saveState();
+      const done = state.checklist.filter(Boolean).length;
+      const lv = (LEVELS.find(l => l.id === state.selectedLevel) || LEVELS[1])[state.lang];
+      if (state.lang === "ar") {
+        return `ملخص متابعة SpineSafe اليومي:\n• العيادة / الممرض: ${state.baseClinic || "غير محدد"}\n• مستوى الإصابة: ${lv.name} (${lv.code})\n• الضغط الطبيعي المعتاد: ${state.baseBp || "غير مسجل"}\n• إنجاز القائمة اليومية: ${done}/6\n• مرات تغيير الوضعية الموثّقة: ${state.turns.length}\n• ملاحظة العائلة: ${state.handoffNote || "لا توجد"}`;
+      }
+      return `SpineSafe Daily Clinic Summary:\n• Clinic / Nurse: ${state.baseClinic || "Not specified"}\n• Injury Level: ${lv.name} (${lv.code})\n• Baseline BP: ${state.baseBp || "Not logged"}\n• Daily Checklist: ${done}/6\n• Repositioning Turns Logged: ${state.turns.length}\n• Family Note: ${state.handoffNote || "None"}`;
+    }
+
+    function normalizeWaPhone(raw) {
+      let digits = (raw || "").replace(/[^0-9]/g, "");
+      if (digits.startsWith("07") && digits.length === 10) digits = "962" + digits.slice(1);
+      return digits;
+    }
+
+    document.getElementById("shareWhatsappBtn").addEventListener("click", () => {
+      const msg = formatClinicReportMsg();
+      const waPhone = normalizeWaPhone(state.basePhone);
+      const url = waPhone
+        ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`
+        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank", "noopener");
+    });
+
+    document.getElementById("shareClinicSmsBtn").addEventListener("click", () => {
+      const msg = formatClinicReportMsg();
+      const rawPhone = (state.basePhone || "").replace(/[^0-9+]/g, "");
+      const sep = /iPhone|iPad|iPod/i.test(navigator.userAgent) ? "&" : "?";
+      window.location.href = `sms:${rawPhone}${sep}body=${encodeURIComponent(msg)}`;
+    });
+    document.getElementById("printReportBtn").addEventListener("click", () =>window.print());
+
+    // Hero Jump to Injury Levels tab
+    const heroLevelsBtn = document.getElementById("heroGoLevels");
+    if (heroLevelsBtn) heroLevelsBtn.addEventListener("click", () => switchTab("levels"));
+
+    // Baseline local-only inputs sync
+    const bpIn = document.getElementById("baseBpInput");
+    const clIn = document.getElementById("baseClinicInput");
+    const phIn = document.getElementById("basePhoneInput");
+    if (bpIn) { bpIn.value = state.baseBp || ""; bpIn.addEventListener("input", () => { state.baseBp = bpIn.value; saveState(); }); }
+    if (clIn) { clIn.value = state.baseClinic || ""; clIn.addEventListener("input", () => { state.baseClinic = clIn.value; saveState(); }); }
+    if (phIn) { phIn.value = state.basePhone || ""; phIn.addEventListener("input", () => { state.basePhone = phIn.value; saveState(); }); }
+
+    // AD 2-Minute BP Re-Check Timer
+    let adBpSec = 120, adBpInt = null;
+    function updateAdBpClock() {
+      const m = String(Math.floor(adBpSec / 60)).padStart(2, "0");
+      const s = String(adBpSec % 60).padStart(2, "0");
+      const el = document.getElementById("adBpClock");
+      if (el) el.textContent = `${m}:${s}`;
+    }
+    const adStart = document.getElementById("adBpStartBtn");
+    const adReset = document.getElementById("adBpResetBtn");
+    if (adStart) adStart.addEventListener("click", () => {
+      if (adBpInt) { clearInterval(adBpInt); adBpInt = null; return; }
+      adBpInt = setInterval(() => {
+        if (adBpSec > 0) { adBpSec--; updateAdBpClock(); }
+        else { clearInterval(adBpInt); adBpInt = null; playChime(); showToast(state.lang === "ar" ? "حان وقت إعادة قياس ضغط الدم الآن!" : "Time to re-check blood pressure now!"); }
+      }, 1000);
+    });
+    if (adReset) adReset.addEventListener("click", () => {
+      if (adBpInt) { clearInterval(adBpInt); adBpInt = null; }
+      adBpSec = 120; updateAdBpClock();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
