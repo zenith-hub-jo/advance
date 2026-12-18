@@ -621,6 +621,168 @@
       body { background: #FFFFFF; color: #000000; padding: 0; }
       .panel, .focus-card { box-shadow: none; break-inside: avoid; }
     }
+
+    .high-risk-card {
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(34, 63, 55, 0.04);
+    }
+    .high-risk-card summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--ink);
+      user-select: none;
+    }
+    .high-risk-card summary::-webkit-details-marker { display: none; }
+    .high-risk-summary-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .high-risk-chevron {
+      transition: transform 0.2s ease;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .high-risk-card[open] .high-risk-chevron {
+      transform: rotate(180deg);
+    }
+    .high-risk-body {
+      padding: 0 18px 18px;
+      border-top: 1px solid var(--border);
+    }
+    .high-risk-intro {
+      margin: 12px 0 14px;
+      font-size: 0.87rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .high-risk-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .high-risk-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .high-risk-item h4 {
+      margin: 0 0 6px;
+      font-size: 0.88rem;
+      color: var(--accent);
+    }
+    .high-risk-item p {
+      margin: 0;
+      font-size: 0.83rem;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .high-risk-foot {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* === MOBILE RESPONSIVE FIX (NO OVERLAP / NO CROWDING) === */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    main, section, .panel, .focus-card, .hero-banner, .hero-content, .hero-glass-card { min-width: 0; }
+
+    @media (max-width: 919px) {
+      #openAdBtn { display: none !important; }
+      body { padding-bottom: 86px; }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 12px; }
+      .topbar-inner { padding: 8px 12px; gap: 8px; }
+      .brand { gap: 8px; }
+      .brand-mark { width: 32px; height: 32px; border-radius: 9px; }
+      .brand-title { font-size: 0.96rem; }
+      .top-actions { gap: 5px; flex-shrink: 0; }
+      .icon-btn { height: 32px; padding: 0 8px; font-size: 0.74rem; border-radius: 8px; }
+
+      .hero-wrap { padding: 12px 0 8px; }
+      .hero-banner { padding: 18px 15px; gap: 16px; border-radius: 18px; }
+      .hero-pill { font-size: 0.71rem; padding: 4px 10px; max-width: 100%; white-space: normal; }
+      .hero-banner h1 { font-size: 1.4rem; line-height: 1.28; margin-top: 8px; }
+      .hero-banner p { font-size: 0.88rem; line-height: 1.55; margin-top: 8px; }
+      .hero-cta-row { gap: 8px; margin-top: 14px; }
+      .hero-cta-row > button, .hero-cta-row > a {
+        flex: 1 1 100%;
+        justify-content: center;
+        padding: 11px 14px;
+        font-size: 0.85rem;
+        white-space: normal;
+        text-align: center;
+      }
+
+      .hero-glass-card { padding: 15px; gap: 10px; }
+      .hero-clock { font-size: 2rem; }
+      .glass-stats { gap: 8px; }
+      .glass-stat { padding: 9px 10px; }
+      .glass-stat strong { font-size: 1.05rem; }
+      .glass-stat span { font-size: 0.7rem; line-height: 1.3; display: block; }
+
+      .sec-head { flex-direction: column; align-items: flex-start; gap: 4px; margin-bottom: 12px; }
+      .sec-head h2 { font-size: 1.12rem; line-height: 1.35; }
+      .sec-head p { font-size: 0.82rem; line-height: 1.45; }
+
+      .deck-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+      .deck-tab { padding: 10px 9px; gap: 7px; font-size: 0.78rem; line-height: 1.3; min-width: 0; }
+      .deck-icon { width: 28px; height: 28px; border-radius: 8px; font-size: 0.88rem; }
+
+      .focus-card, .panel, .sms-panel { padding: 15px 14px; border-radius: 16px; }
+      .focus-top { gap: 8px; }
+      .focus-top h3 { font-size: 1rem; line-height: 1.35; }
+      .role-box { padding: 12px; font-size: 0.84rem; line-height: 1.55; }
+      .red-flag-box { padding: 11px 12px; font-size: 0.83rem; line-height: 1.5; }
+      .focus-foot { flex-direction: column; align-items: stretch; gap: 8px; }
+      .focus-foot > div { display: flex; gap: 8px; justify-content: space-between; }
+
+      .chat-header { flex-wrap: wrap; padding: 12px 14px; gap: 8px; }
+      .chat-header > div { min-width: 0; }
+      .chat-input-bar { padding: 10px; gap: 6px; }
+      .chat-input { padding: 9px 10px; font-size: 0.85rem; min-width: 0; }
+      .msg-row { max-width: 94%; }
+
+      .field-grid { grid-template-columns: 1fr; gap: 8px; }
+      .sms-type-row { grid-template-columns: 1fr 1fr; gap: 6px; }
+      .sms-type-btn { font-size: 0.74rem; padding: 8px 6px; white-space: normal; line-height: 1.25; }
+
+      .pos-stepper { gap: 6px; }
+      .pos-step { padding: 10px 4px; font-size: 0.76rem; }
+
+      .high-risk-card summary { padding: 12px 14px; font-size: 0.86rem; line-height: 1.4; }
+      .high-risk-body { padding: 0 14px 14px; }
+      .high-risk-grid { grid-template-columns: 1fr; gap: 9px; }
+
+      .bottom-nav { padding: 5px 4px calc(5px + env(safe-area-inset-bottom)); gap: 3px; }
+      .bnav-btn {
+        font-size: 0.63rem;
+        line-height: 1.15;
+        text-align: center;
+        padding: 5px 2px;
+        gap: 2px;
+        min-width: 0;
+        overflow-wrap: break-word;
+      }
+      .bnav-btn.ad-center { padding: 5px 3px; border-radius: 10px; }
+
+      .modal-box { padding: 16px 14px; max-height: 92vh; border-radius: 18px; }
+    }
+
   </style>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#223F37" />
@@ -731,6 +893,34 @@
         <div class="deck-nav" id="pillarDeckNav"></div>
         <div class="focus-card" id="pillarFocusCard"></div>
       </div>
+
+      <details id="highRiskDetails" class="high-risk-card">
+        <summary>
+          <span class="high-risk-summary-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent);flex-shrink:0;" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <span data-i18n="hrSummary">توعية مجتمعية: الفئات الأكثر عرضة لإصابات الحبل الشوكي</span>
+          </span>
+          <svg class="high-risk-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="high-risk-body">
+          <p class="high-risk-intro" data-i18n="hrIntro">تشير البيانات الوبائية العالمية إلى وجود أكثر من 15 مليون شخص يعيشون مع إصابة في الحبل الشوكي، وتحدث نحو 90% من الحالات نتيجة إصابات رضية يمكن الوقاية من كثير منها بالتوعية المجتمعية.</p>
+          <div class="high-risk-grid">
+            <div class="high-risk-item">
+              <h4 data-i18n="hrCard1Title">الشباب والذكور (20 إلى 30 عاماً)</h4>
+              <p data-i18n="hrCard1Text">يمثل الذكور قرابة 80% من الإصابات. وتتركز الذروة الأولى لدى الشباب نتيجة حوادث السير، الغوص والرياضات الخطرة، وإصابات العمل في المهن الإنشائية.</p>
+            </div>
+            <div class="high-risk-item">
+              <h4 data-i18n="hrCard2Title">كبار السن (فوق 60 إلى 65 عاماً)</h4>
+              <p data-i18n="hrCard2Text">تمثل الذروة الثانية من الإصابات، وغالباً ما تنتج عن السقوط المنزلي البسيط مع تضيّق القناة الشوكية أو هشاشة العظام وضعف التوازن.</p>
+            </div>
+            <div class="high-risk-item">
+              <h4 data-i18n="hrCard3Title">الأسباب ومستويات الإصابة</h4>
+              <p data-i18n="hrCard3Text">90% أسباب رضية مقابل 10% غير رضية (أورام، التهابات، أو نقص تروية). وتقع الإصابات بنسبة 50 إلى 60% في الرقبة، و30 إلى 32% في الظهر، و9% في أسفل الظهر.</p>
+            </div>
+          </div>
+          <div class="high-risk-foot" data-i18n="hrFoot">المصدر العلمي: منظمة الصحة العالمية (WHO, 2024) ومراجعة Moreno-González &amp; Ibarra (2024).</div>
+        </div>
+      </details>
     </section>
 
     <!-- ==================== VIEW 1B: INJURY LEVEL & BODY MAP ==================== -->
@@ -1082,7 +1272,16 @@
         positions: ["الجانب الأيمن", "الظهر (وسادة تحت الساقين)", "الجانب الأيسر"],
         emptyLog: "لم يتم توثيق أي تغيير وضعية بعد. اضغط «توثيق تغيير الوضعية» بعد كل تغيير وضعية.",
         caregiverLbl: "دور الأهل في البيت:", patientLbl: "دور المريض:", redFlagLbl: " علامة الخطر والتحرك الفوري:",
-        listenBtn: " استمع للتعليمات", prevBtn: "السابق", nextBtn: "التالي"
+        listenBtn: " استمع للتعليمات", prevBtn: "السابق", nextBtn: "التالي",
+        hrSummary: "توعية مجتمعية: الفئات الأكثر عرضة لإصابات الحبل الشوكي",
+        hrIntro: "تشير البيانات الوبائية العالمية إلى وجود أكثر من 15 مليون شخص يعيشون مع إصابة في الحبل الشوكي، وتحدث نحو 90% من الحالات نتيجة إصابات رضية يمكن الوقاية من كثير منها بالتوعية المجتمعية.",
+        hrCard1Title: "الشباب والذكور (20 إلى 30 عاماً)",
+        hrCard1Text: "يمثل الذكور قرابة 80% من الإصابات. وتتركز الذروة الأولى لدى الشباب نتيجة حوادث السير، الغوص والرياضات الخطرة، وإصابات العمل في المهن الإنشائية.",
+        hrCard2Title: "كبار السن (فوق 60 إلى 65 عاماً)",
+        hrCard2Text: "تمثل الذروة الثانية من الإصابات، وغالباً ما تنتج عن السقوط المنزلي البسيط مع تضيّق القناة الشوكية أو هشاشة العظام وضعف التوازن.",
+        hrCard3Title: "الأسباب ومستويات الإصابة",
+        hrCard3Text: "90% أسباب رضية مقابل 10% غير رضية (أورام، التهابات، أو نقص تروية). وتقع الإصابات بنسبة 50 إلى 60% في الرقبة، و30 إلى 32% في الظهر، و9% في أسفل الظهر.",
+        hrFoot: "المصدر العلمي: منظمة الصحة العالمية (WHO, 2024) ومراجعة Moreno-González & Ibarra (2024).",
       },
       en: {
         brandSub: "Home Prevention After Spinal Cord Injury",
@@ -1131,7 +1330,16 @@
         positions: ["Right Side", "Back (Pillow Under Legs)", "Left Side"],
         emptyLog: "No turns logged yet. Tap 'Log Turn' after each position change.",
         caregiverLbl: "Caregiver Role:", patientLbl: "Patient Role:", redFlagLbl: " Red Flag & Immediate Action:",
-        listenBtn: " Listen", prevBtn: "Previous", nextBtn: "Next"
+        listenBtn: " Listen", prevBtn: "Previous", nextBtn: "Next",
+        hrSummary: "Community Care Education: High-Risk Groups for SCI",
+        hrIntro: "Global epidemiological data show that over 15 million people live with spinal cord injury, and around 90% of cases stem from traumatic causes that targeted prevention can reduce.",
+        hrCard1Title: "Young Adults and Males (Ages 20 to 30)",
+        hrCard1Text: "Males account for roughly 80% of all cases. The first age peak occurs in young adults due to road traffic crashes, diving or high-impact sports, and high-risk labor.",
+        hrCard2Title: "Older Adults (Above 60 to 65 Years)",
+        hrCard2Text: "The second age peak affects older adults, commonly after low-level household falls linked to spinal stenosis, bone fragility, and balance decline.",
+        hrCard3Title: "Causes and Anatomical Levels",
+        hrCard3Text: "90% are traumatic versus 10% non-traumatic (tumors, infections, or ischemia). Injuries occur in the cervical spine (50 to 60%), thoracic spine (30 to 32%), and lumbosacral region (9%).",
+        hrFoot: "Evidence source: World Health Organization (WHO, 2024) and Moreno-González & Ibarra (2024)."
       }
     };
 
